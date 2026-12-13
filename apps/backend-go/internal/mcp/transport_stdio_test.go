@@ -130,6 +130,9 @@ func TestStdioInitializeListCallRoundTrip(t *testing.T) {
 		if name == "read__capability_denied.json" { // F7: tool errors set isError (Python recorded false)
 			want = strings.Replace(strings.Replace(want, `"isError": false`, `"isError": true`, 1), "Content-Length: 171", "Content-Length: 170", 1)
 		}
+		if name == "read__initialize_ping_list.json" { // the SourceContacts display fields (brand_test.go)
+			want = brandStdioInit(t, want)
+		}
 		if got != want {
 			t.Errorf("%s:\n got %q\nwant %q", name, got, want)
 		}

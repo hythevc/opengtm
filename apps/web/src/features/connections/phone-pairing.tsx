@@ -9,6 +9,7 @@ import { connectTo, connection, serverOrigin } from "@/lib/native-connection"
 import {
   claimPairing, formatPairingCode, normalizePairingCode, PairingError, probeServer, waitForApproval
 } from "@/lib/pairing"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 // A new request starts the screen over, which abandons whatever the old one was waiting for.
 const serials = new WeakMap<PairingRequest, number>()
@@ -117,7 +118,7 @@ function PairingDialog({ request }: { request: PairingRequest }) {
           {connection && connection !== request.server &&
             <p className="text-muted-foreground">This phone will leave <span className="break-all">{connection}</span> and open the server above.</p>}
         </> : <>
-          <DialogDescription>On a computer or browser signed in to OpenGTM, open Settings, then Devices, and choose Pair a phone. Enter what it shows.</DialogDescription>
+          <DialogDescription>On a computer or browser signed in to {PRODUCT_NAME}, open Settings, then Devices, and choose Pair a phone. Enter what it shows.</DialogDescription>
           <label className="grid gap-1 font-medium">Server address
             <Input ref={addressInput} required type="url" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="https://gtm.example.com"
               className="h-11" disabled={step.name === "contacting"} value={address} onChange={e => setAddress(e.target.value)} />

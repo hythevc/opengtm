@@ -1,9 +1,11 @@
 import type { ReactNode } from "react"
+import { BrandMark } from "@/components/brand"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 export function ConnectionHeader({ children }: { children?: ReactNode }) {
   return <header className="gtm-connection-header">
-    <img src="/opengtm-mark-v8.svg" width="34" height="34" alt="" />
-    <strong>OpenGTM</strong>
+    <BrandMark size={34} />
+    <strong>{PRODUCT_NAME}</strong>
     {children}
   </header>
 }

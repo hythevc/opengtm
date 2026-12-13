@@ -24,7 +24,7 @@ import (
 
 // SSO callback refusals (shown to the user in the login fragment).
 const (
-	MsgSSONoAccount     = "No provisioned OpenGTM account matches this identity"
+	MsgSSONoAccount     = "No provisioned SourceContacts Research account matches this identity"
 	MsgSSONotMember     = "This account is not provisioned in the workspace"
 	MsgSSOPrivileged    = "SSO cannot be linked automatically to an owner or admin account"
 	MsgSSOCrossWS       = "SSO cannot be linked automatically to an account that belongs to other workspaces"

@@ -110,7 +110,7 @@ func (s *Stripe) CreateCheckoutSession(ctx context.Context, amountUSD float64, w
 			PriceData: &stripe.CheckoutSessionCreateLineItemPriceDataParams{
 				Currency:    stripe.String("usd"),
 				UnitAmount:  stripe.Int64(int64(cents)),
-				ProductData: &stripe.CheckoutSessionCreateLineItemPriceDataProductDataParams{Name: stripe.String("OpenGTM enrichment credits")},
+				ProductData: &stripe.CheckoutSessionCreateLineItemPriceDataProductDataParams{Name: stripe.String("SourceContacts Research enrichment credits")},
 			},
 			Quantity: stripe.Int64(1),
 		}},

@@ -1,51 +1,87 @@
-/* OpenGTM docs theme. Accent follows the lockup's indigo; the teal end of the
-   gradient is reserved for the logo and for "success" states only. */
+/* SourceContacts Research docs theme, matching the SourceContacts client portal:
+   Geist and Geist Mono, a neutral grey palette and a near-black primary. Only
+   status (asides, badges) carries a hue, and those hues are muted.
+   Starlight's dark theme is :root; the light theme is [data-theme='light']. */
 :root {
-  --sl-font: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --sl-font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sl-font: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sl-font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --sl-color-accent-low: #1e2158;
-  --sl-color-accent: #6268f2;
-  --sl-color-accent-high: #c7c9fb;
-  --sl-color-white: #ffffff;
-  --sl-color-gray-1: #e8eaf1;
-  --sl-color-gray-2: #bcc0cf;
-  --sl-color-gray-3: #838aa3;
-  --sl-color-gray-4: #4f566e;
-  --sl-color-gray-5: #2f3446;
-  --sl-color-gray-6: #1d2030;
-  --sl-color-black: #12141d;
+  --sl-color-accent-low: #262626;
+  --sl-color-accent: #d4d4d4;
+  --sl-color-accent-high: #fafafa;
+  --sl-color-white: #fafafa;
+  --sl-color-gray-1: #e5e5e5;
+  --sl-color-gray-2: #c4c4c4;
+  --sl-color-gray-3: #949494;
+  --sl-color-gray-4: #5c5c5c;
+  --sl-color-gray-5: #2e2e2e;
+  --sl-color-gray-6: #171717;
+  --sl-color-black: #0a0a0a;
 
-  /* Semantic status colours used by the landing grid and callouts. */
-  --og-ok: #22c55e;
-  --og-warn: #f59e0b;
-  --og-run: #8b90ff;
+  --sl-color-green-low: rgba(134, 174, 144, 0.14);
+  --sl-color-green: #86ae90;
+  --sl-color-green-high: #c3d8c8;
+  --sl-color-orange-low: rgba(203, 170, 99, 0.14);
+  --sl-color-orange: #cbaa63;
+  --sl-color-orange-high: #e6d4ab;
+  --sl-color-red-low: rgba(208, 138, 129, 0.14);
+  --sl-color-red: #d08a81;
+  --sl-color-red-high: #ecc3bd;
+  --sl-color-blue-low: rgba(133, 162, 189, 0.14);
+  --sl-color-blue: #85a2bd;
+  --sl-color-blue-high: #c4d3e1;
+  --sl-color-purple-low: rgba(166, 152, 185, 0.14);
+  --sl-color-purple: #a698b9;
+  --sl-color-purple-high: #d6cee0;
+
+  /* Landing page surfaces and status colours. */
+  --og-ok: #86ae90;
+  --og-warn: #cbaa63;
+  --og-run: #85a2bd;
   --og-muted: var(--sl-color-gray-3);
-  --og-surface: #171a26;
-  --og-surface-2: #1d2130;
-  --og-line: #2a2f42;
+  --og-surface: #171717;
+  --og-surface-2: #262626;
+  --og-line: #2e2e2e;
 }
 :root[data-theme='light'] {
-  --sl-color-accent-low: #e4e5fd;
-  --sl-color-accent: #4a51e0;
-  --sl-color-accent-high: #23288a;
-  --sl-color-white: #12141d;
-  --sl-color-gray-1: #1f2233;
-  --sl-color-gray-2: #363b50;
-  --sl-color-gray-3: #5c627a;
-  --sl-color-gray-4: #979db3;
-  --sl-color-gray-5: #d2d5e0;
-  --sl-color-gray-6: #eef0f5;
-  --sl-color-gray-7: #f7f8fb;
+  --sl-color-accent-low: #e5e5e5;
+  --sl-color-accent: #171717;
+  --sl-color-accent-high: #0a0a0a;
+  --sl-color-white: #0a0a0a;
+  --sl-color-gray-1: #171717;
+  --sl-color-gray-2: #404040;
+  --sl-color-gray-3: #6b6b6b;
+  --sl-color-gray-4: #a3a3a3;
+  --sl-color-gray-5: #d4d4d4;
+  --sl-color-gray-6: #e5e5e5;
+  --sl-color-gray-7: #f5f5f5;
   --sl-color-black: #ffffff;
+  --sl-color-bg-nav: #ffffff;
 
-  --og-ok: #15803d;
-  --og-warn: #b45309;
-  --og-run: #4a51e0;
+  --sl-color-green-low: #eaf0eb;
+  --sl-color-green: #3d6046;
+  --sl-color-green-high: #2f4a36;
+  --sl-color-orange-low: #faf2dc;
+  --sl-color-orange: #8a6a1f;
+  --sl-color-orange-high: #6b5218;
+  --sl-color-red-low: #fbebe9;
+  --sl-color-red: #96322e;
+  --sl-color-red-high: #772824;
+  --sl-color-blue-low: #e9f0f5;
+  --sl-color-blue: #2c5f7c;
+  --sl-color-blue-high: #224a61;
+  --sl-color-purple-low: #f1edf6;
+  --sl-color-purple: #5b4a72;
+  --sl-color-purple-high: #473a59;
+
+  --og-ok: #3d6046;
+  --og-warn: #8a6a1f;
+  --og-run: #2c5f7c;
   --og-surface: #ffffff;
-  --og-surface-2: #f4f5fa;
-  --og-line: #dfe2ec;
+  --og-surface-2: #f5f5f5;
+  --og-line: #e5e5e5;
 }
-.site-title img { height: 1.9rem; }
+.site-title img { height: 1.75rem; }
 .sl-badge { font-size: var(--sl-text-2xs); }
 code, kbd, pre { font-feature-settings: 'liga' 0; }
+.sl-markdown-content a { text-underline-offset: 2px; }

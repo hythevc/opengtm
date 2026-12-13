@@ -15,10 +15,10 @@ import (
 // text: suggest_outreach returns a template message, draft_grounded_outreach persists a draft row through
 // internal/outreachdraft. Neither can send, enqueue or schedule mail.
 
-// icpValueProposition is leadgen/config.py ICP["value_proposition"].
-const icpValueProposition = "Yupcha Superadmin Console — Unified multi-database CRM " +
-	"for candidate tracking, attendance, client management, " +
-	"and automated reporting"
+// icpValueProposition is the SourceContacts offer that suggest_outreach describes.
+const icpValueProposition = "SourceContacts researches named buyer contacts at the accounts you choose, " +
+	"with job title, LinkedIn profile, work email and email status, " +
+	"and a person checks each pack before it reaches you"
 
 func (t *Turn) suggestOutreach(ctx context.Context, a map[string]any) (string, bool, error) {
 	raw, present := a["lead_id"]
@@ -62,14 +62,13 @@ func (t *Turn) suggestOutreach(ctx context.Context, a map[string]any) (string, b
 			if to == "" {
 				to = "(email not found — enrich this lead first)"
 			}
-			msg.Set("subject", "Streamline "+company+"'s "+spec+" operations")
+			msg.Set("subject", "Buyer contacts for "+company+"'s target accounts")
 			msg.Set("body", "Hi "+contact+",\n\n"+
-				"I noticed "+company+" specializes in "+spec+in+". "+
-				"Companies like yours often struggle with fragmented candidate tracking, "+
-				"attendance management, and client reporting.\n\n"+
-				"We built "+icpValueProposition+" — specifically for "+spec+" firms. "+
-				"It consolidates everything into one unified console.\n\n"+
-				"Would you be open to a quick 15-min walkthrough this week?\n\n"+
+				"I noticed "+company+" works in "+spec+in+". "+
+				"Teams like yours often know which accounts they want to reach "+
+				"but have no one to research the right people there.\n\n"+
+				icpValueProposition+".\n\n"+
+				"Would you be open to a short call this week?\n\n"+
 				"Best regards")
 			msg.Set("channel", "email")
 			msg.Set("to", to)
@@ -78,12 +77,9 @@ func (t *Turn) suggestOutreach(ctx context.Context, a map[string]any) (string, b
 			if profile == "" {
 				profile = "(LinkedIn not found — enrich first)"
 			}
-			msg.Set("body", "Hi "+contact+", I came across "+company+"'s profile and was impressed "+
-				"by your work in "+spec+". "+
-				"We've been helping similar "+spec+" companies streamline operations "+
-				"with "+icpValueProposition+". "+
-				"Would love to connect and share how we've helped firms like yours. "+
-				"Open to a quick chat?")
+			msg.Set("body", "Hi "+contact+", I came across "+company+"'s profile and your work in "+spec+". "+
+				icpValueProposition+". "+
+				"Would you be open to connecting?")
 			msg.Set("channel", "linkedin")
 			msg.Set("profile", profile)
 		}

@@ -33,7 +33,7 @@ type Message struct {
 func Compose(m Message) (raw []byte, messageID string) {
 	name := SanitizeHeader(m.FromName, 200)
 	if name == "" {
-		name = "OpenGTM"
+		name = "SourceContacts"
 	}
 	text := m.Text
 	if text == "" {

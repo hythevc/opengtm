@@ -248,7 +248,7 @@ func TestComposeHeadersAndStructure(t *testing.T) {
 		}
 		wantName := SanitizeHeader(str(cfg["from_name"]), 200)
 		if wantName == "" {
-			wantName = "OpenGTM"
+			wantName = "SourceContacts"
 		}
 		if str(cfg["email"]) == "justlocal" {
 			if !strings.HasSuffix(got.hdr.Get("From"), "<justlocal>") {

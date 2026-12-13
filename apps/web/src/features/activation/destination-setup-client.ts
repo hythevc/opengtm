@@ -4,6 +4,7 @@ import {
   validateDestinationList,
   type AudienceActivationContext
 } from "./destination-client"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 type Kind = AudienceDestination["destination_type"]
 export interface SetupField {
@@ -135,7 +136,7 @@ export const SETUP_TYPES: Record<
       {
         key: "idempotency_field",
         label: "Merge field",
-        initial: "OpenGTM ID",
+        initial: `${PRODUCT_NAME} ID`,
         help: "Create this field in Airtable first. Retries use an atomic upsert; typecasting is enabled."
       }
     ],

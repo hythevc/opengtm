@@ -11,6 +11,13 @@ the `main` branch. They are published with the
 and [mobile](https://github.com/debpalash/OpenGTM/releases?q=OpenGTM+Mobile&expanded=true)
 downloads.
 
+:::note[Upstream builds]
+The desktop and mobile previews are built and published by the upstream
+[OpenGTM](https://github.com/debpalash/OpenGTM) project, so the downloads, file
+names and app name say OpenGTM. They connect to a SourceContacts Research server
+in the same way.
+:::
+
 **Tested** means a check in the repository exercises it, and the row names that
 check. **Untested** means there is no automated check and no recorded manual
 test. An untested row may work. Nobody has shown that it does.

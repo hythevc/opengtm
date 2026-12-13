@@ -81,3 +81,14 @@ test("sidebar works when storage is unavailable and on a phone", async ({ page }
   await nav.getByRole("link", { name: "Campaigns" }).click()
   await expect(page).toHaveURL(/\/campaigns$/)
 })
+
+// The AGPL source offer stays one menu away on every page.
+test("the account menu links to the source code and the About section", async ({ page }) => {
+  await installMocks(page, "light")
+  await page.goto("/overview")
+  await page.getByTitle("Account menu").click()
+  await expect(page.getByRole("menuitem", { name: "Source code" })).toHaveAttribute("href", "https://github.com/hythevc/opengtm")
+  await page.getByRole("menuitem", { name: "About SourceContacts" }).click()
+  await expect(page).toHaveURL(/\/settings\?tab=about$/)
+  await expect(page.getByText("SourceContacts Research")).toBeVisible()
+})

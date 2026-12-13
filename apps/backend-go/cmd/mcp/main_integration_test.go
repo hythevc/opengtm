@@ -28,6 +28,9 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/debpalash/OpenGTM/apps/backend-go/internal/config"
+	"github.com/debpalash/OpenGTM/apps/backend-go/internal/mcp"
+	"github.com/debpalash/OpenGTM/apps/backend-go/internal/mcp/pyjson"
 	"github.com/debpalash/OpenGTM/apps/backend-go/internal/tenancy"
 	"github.com/debpalash/OpenGTM/apps/backend-go/internal/testpg"
 )
@@ -196,6 +199,34 @@ func readFrame(t *testing.T, r *bufio.Reader) (string, error) {
 	return string(b), nil
 }
 
+// brandedInitFrame adds the SourceContacts display fields (serverInfo.title and
+// instructions, which the Python recording lacks) to the initialize answer in
+// the first frame of a recorded stdio transcript, and corrects its length.
+func brandedInitFrame(t *testing.T, recorded string) string {
+	t.Helper()
+	head, rest, ok := strings.Cut(recorded, "\r\n\r\n")
+	digits, isHeader := strings.CutPrefix(head, "Content-Length: ")
+	n, err := strconv.Atoi(digits)
+	if !ok || !isHeader || err != nil || n > len(rest) {
+		t.Fatalf("recorded transcript does not start with a frame: %q", recorded)
+	}
+	old := `"serverInfo": {"name": "opengtm", "version": "` + config.ReleaseVersion + `"}}`
+	if strings.Count(rest[:n], old) != 1 {
+		t.Fatalf("first frame is not the recorded initialize answer: %q", rest[:n])
+	}
+	title, err := pyjson.Dumps(mcp.ServerTitle, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	instr, err := pyjson.Dumps(mcp.ServerInstructions, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	body := strings.Replace(rest[:n], old, `"serverInfo": {"name": "opengtm", "title": `+string(title)+`, "version": "`+
+		config.ReleaseVersion+`"}, "instructions": `+string(instr)+`}`, 1)
+	return frame(body) + rest[n:]
+}
+
 func parseFrames(t *testing.T, s string) []string {
 	t.Helper()
 	var out []string
@@ -320,6 +351,9 @@ func TestStdioEndToEndBinary(t *testing.T) {
 		if name == "read__capability_denied.json" {
 			// F7: Python recorded isError false for a tool error; Go sets true (MCP spec), so the frame is one byte shorter.
 			want = strings.Replace(strings.Replace(want, `"isError": false`, `"isError": true`, 1), "Content-Length: 171\r\n", "Content-Length: 170\r\n", 1)
+		}
+		if name == "read__initialize_ping_list.json" {
+			want = brandedInitFrame(t, want)
 		}
 		out, errs, code := runBinary(t, env("read"), stdin)
 		if code != 0 || out != want {

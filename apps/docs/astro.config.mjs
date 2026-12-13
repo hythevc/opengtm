@@ -4,8 +4,14 @@ import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 import starlightOpenAPI, { openAPISidebarGroups } from 'starlight-openapi';
 
-const SITE = 'https://opengtm.palash.dev';
-const REPO = 'https://github.com/debpalash/OpenGTM';
+// SITE is the origin the docs are deployed at, for example https://docs.example.com. This
+// fork has no docs domain yet, so it is unset by default. Canonical URLs, the sitemap and
+// the social preview image all need an absolute URL, so the build leaves them out until
+// DOCS_SITE_URL is set.
+const SITE = process.env.DOCS_SITE_URL || undefined;
+// The source of this modified version (AGPL-3.0 section 13), and the project it is based on.
+const REPO = 'https://github.com/hythevc/opengtm';
+const UPSTREAM = 'https://github.com/debpalash/OpenGTM';
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,38 +19,41 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     starlight({
-      title: 'OpenGTM',
+      title: 'SourceContacts Research',
       description:
-        'OpenGTM is an open-source, self-hosted workspace for lead sourcing, provider waterfalls, cited research, and budgeted workbook runs.',
+        'SourceContacts Research is the SourceContacts research workbench: lead sourcing, provider waterfalls, cited research and budgeted workbook runs on infrastructure you operate. Based on OpenGTM, licensed under AGPL-3.0.',
       logo: {
-        light: './src/assets/opengtm-lockup.svg',
-        dark: './src/assets/opengtm-lockup-dark.svg',
+        light: './src/assets/sourcecontacts-lockup.svg',
+        dark: './src/assets/sourcecontacts-lockup-dark.svg',
         replacesTitle: true,
       },
       favicon: '/favicon.svg',
-      social: [{ icon: 'github', label: 'GitHub', href: REPO }],
+      social: [{ icon: 'github', label: 'Source code', href: REPO }],
       editLink: { baseUrl: `${REPO}/edit/main/apps/docs/` },
       lastUpdated: true,
       customCss: [
-        // Self-hosted type: IBM Plex Sans for reading, JetBrains Mono for code,
-        // labels and numbers. No runtime font requests to third parties.
-        '@fontsource/ibm-plex-sans/400.css',
-        '@fontsource/ibm-plex-sans/500.css',
-        '@fontsource/ibm-plex-sans/600.css',
-        '@fontsource-variable/jetbrains-mono',
+        // Self-hosted type: Geist for reading, Geist Mono for code, labels and
+        // numbers. No runtime font requests to third parties.
+        '@fontsource-variable/geist',
+        '@fontsource-variable/geist-mono',
         './src/styles/custom.css',
         './src/styles/landing.css',
       ],
       head: [
         { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
-        { tag: 'meta', attrs: { property: 'og:site_name', content: 'OpenGTM' } },
-        { tag: 'meta', attrs: { property: 'og:image', content: `${SITE}/opengtm-social-preview.png` } },
-        { tag: 'meta', attrs: { property: 'og:image:width', content: '1280' } },
-        { tag: 'meta', attrs: { property: 'og:image:height', content: '640' } },
-        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'OpenGTM — open-source GTM agents on your infrastructure' } },
-        { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
-        { tag: 'meta', attrs: { name: 'twitter:image', content: `${SITE}/opengtm-social-preview.png` } },
-        { tag: 'meta', attrs: { name: 'theme-color', content: '#12141d' } },
+        { tag: 'meta', attrs: { property: 'og:site_name', content: 'SourceContacts Research' } },
+        ...(SITE
+          ? [
+              { tag: 'meta', attrs: { property: 'og:image', content: `${SITE}/og.png` } },
+              { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+              { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+              { tag: 'meta', attrs: { property: 'og:image:alt', content: 'SourceContacts Research, the SourceContacts research workbench' } },
+              { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
+              { tag: 'meta', attrs: { name: 'twitter:image', content: `${SITE}/og.png` } },
+            ]
+          : []),
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#ffffff', media: '(prefers-color-scheme: light)' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#0a0a0a', media: '(prefers-color-scheme: dark)' } },
         { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' } },
         { tag: 'link', attrs: { rel: 'manifest', href: '/site.webmanifest' } },
@@ -54,14 +63,14 @@ export default defineConfig({
           content: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'SoftwareApplication',
-            name: 'OpenGTM',
+            name: 'SourceContacts Research',
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Docker, Linux, macOS, Windows',
-            description: 'Self-hosted lead sourcing and enrichment with provider waterfalls, cited research, and workbook spend limits.',
-            url: SITE,
+            description: 'The SourceContacts research workbench: lead sourcing and enrichment with provider waterfalls, cited research and workbook spend limits.',
+            ...(SITE ? { url: SITE } : {}),
             codeRepository: REPO,
             license: `${REPO}/blob/main/LICENSE`,
-            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+            isBasedOn: UPSTREAM,
           }),
         },
       ],
@@ -108,7 +117,7 @@ export default defineConfig({
         {
           label: 'Compare',
           items: [
-            { label: 'OpenGTM vs. Clay', slug: 'compare/clay-alternative' },
+            { label: 'SourceContacts Research vs. Clay', slug: 'compare/clay-alternative' },
           ],
         },
         {

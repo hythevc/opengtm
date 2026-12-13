@@ -485,6 +485,7 @@ func TestEveryRecordedFixtureReplaysByteForByte(t *testing.T) {
 						}
 					}
 				}
+				brandInit(fx.Response) // the SourceContacts display fields (brand_test.go)
 				if !reflect.DeepEqual(got, fx.Response) {
 					t.Errorf("%s:\n got %v\nwant %v", c, got, fx.Response)
 					continue
@@ -601,6 +602,7 @@ func TestSSEEndToEndAgainstFixtures(t *testing.T) {
 				}
 			}
 			markToolError(want)
+			brandInit(want)
 			if !reflect.DeepEqual(got, want) {
 				t.Fatalf("body\n got %v\nwant %v", got, want)
 			}

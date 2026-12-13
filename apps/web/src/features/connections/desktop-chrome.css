@@ -40,5 +40,5 @@ body:has(.desktop-caption) .gtm-topbar :is(button, a, input, [role="status"], [r
 body:has(.desktop-caption[data-mac="true"]) [data-slot="sidebar-header"] {
   padding-top: 32px;
 }
-html[data-dark-caption] .desktop-caption button { color: #dbe6f8; }
-html[data-dark-caption] .desktop-caption button:is(:hover, :focus-visible) { background: #35435b; }
+html[data-dark-caption] .desktop-caption button { color: #e5e5e5; }
+html[data-dark-caption] .desktop-caption button:is(:hover, :focus-visible) { background: #404040; }

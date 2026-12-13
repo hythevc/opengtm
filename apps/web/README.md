@@ -1,6 +1,10 @@
-# OpenGTM web app
+# SourceContacts web app
 
-React 19 + TypeScript + Vite + Tailwind 4 + shadcn/ui frontend for OpenGTM.
+React 19 + TypeScript + Vite + Tailwind 4 + shadcn/ui frontend for SourceContacts
+Research. Based on [OpenGTM](https://github.com/debpalash/OpenGTM), licensed under
+AGPL-3.0. Source code: https://github.com/hythevc/opengtm. Internal names (the
+`opengtm` Portless host, storage keys, `VITE_OPENGTM_*` variables) keep the upstream
+name so upstream changes merge cleanly.
 
 ```bash
 bun install

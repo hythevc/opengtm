@@ -4,6 +4,8 @@ import { useLocation, useNavigate } from "react-router-dom"
 import { ArrowLeft, Building2, Eye, EyeOff, KeyRound, LockKeyhole, LogIn, ShieldCheck, Smartphone, User } from "lucide-react"
 
 import { LauncherBrand } from "@/features/connections/launcher-brand"
+import { OriginCredit } from "@/components/brand"
+import { PRODUCT_NAME, pageTitle } from "@/lib/brand"
 import { GlassSurface } from "@/features/connections/glass-surface"
 import { useDarkCaption } from "@/features/connections/use-dark-caption"
 import { LoginScene } from "@/components/login-scene/login-scene"
@@ -19,7 +21,7 @@ type AuthMode = "login" | "setup" | "reset"
 const COPY: Record<AuthMode, { icon: typeof LogIn; title: string; subtitle?: string; submit: string }> = {
   login: {
     icon: LogIn,
-    title: "Sign in to OpenGTM",
+    title: `Sign in to ${PRODUCT_NAME}`,
     submit: "Sign in",
   },
   setup: {
@@ -30,7 +32,7 @@ const COPY: Record<AuthMode, { icon: typeof LogIn; title: string; subtitle?: str
   reset: {
     icon: KeyRound,
     title: "Recover access",
-    subtitle: "Enter your username. Your OpenGTM administrator resets passwords on this deployment.",
+    subtitle: `Enter your username. Your ${PRODUCT_NAME} administrator resets passwords on this deployment.`,
     submit: "Show recovery instructions",
   },
 }
@@ -53,7 +55,7 @@ function Field({ id, label, icon, children, trailing }: {
 }
 
 
-/** OpenGTM on X; the button is hidden until VITE_OPENGTM_X_URL is set. */
+/** The product on X; the button is hidden until VITE_OPENGTM_X_URL is set. */
 const X_URL = (import.meta.env.VITE_OPENGTM_X_URL as string | undefined) || ""
 
 function XMark({ className }: { className?: string }) {
@@ -93,6 +95,7 @@ export default function LoginPage({ setup = false }: { setup?: boolean }) {
   const from = (location.state as { from?: string } | null)?.from ?? "/overview"
   const copy = COPY[mode]
   const ModeIcon = copy.icon
+  useEffect(() => { document.title = pageTitle(mode === "login" ? "Sign in" : copy.title) }, [mode, copy.title])
 
   const changeMode = (nextMode: AuthMode) => {
     setMode(nextMode)
@@ -128,7 +131,7 @@ export default function LoginPage({ setup = false }: { setup?: boolean }) {
     }
 
     if (mode === "reset") {
-      setNotice("Password recovery is administrator-managed. Share this username with your OpenGTM administrator to reset access.")
+      setNotice(`Password recovery is administrator-managed. Share this username with your ${PRODUCT_NAME} administrator to reset access.`)
       return
     }
 
@@ -158,11 +161,11 @@ export default function LoginPage({ setup = false }: { setup?: boolean }) {
         <LoginScene />
 
         <header className="gtm-login-header relative z-10 flex flex-wrap items-center gap-3">
-          <LauncherBrand refreshStars={false} />
+          <LauncherBrand />
           <div className="gtm-login-server flex items-center gap-2">
             {connection && <button type="button" onClick={showConnections}>Switch server</button>}
             {X_URL && (
-              <a href={X_URL} target="_blank" rel="noreferrer" aria-label="OpenGTM on X"
+              <a href={X_URL} target="_blank" rel="noreferrer" aria-label={`${PRODUCT_NAME} on X`}
                 className="flex size-9 items-center justify-center">
                 <XMark className="size-3.5" />
               </a>
@@ -273,18 +276,19 @@ export default function LoginPage({ setup = false }: { setup?: boolean }) {
 
               <p className="mt-6 text-center text-[13px] text-muted-foreground">
                 {mode === "login" && (setupRequired
-                  ? <>New to OpenGTM? <button type="button" onClick={() => navigate("/setup")} className="font-medium text-foreground hover:underline">Create the admin account</button></>
+                  ? <>New to {PRODUCT_NAME}? <button type="button" onClick={() => navigate("/setup")} className="font-medium text-foreground hover:underline">Create the admin account</button></>
                   : <>Ask your workspace admin for an account.</>)}
                 {mode === "reset" && <button type="button" onClick={() => changeMode("login")} className="inline-flex items-center gap-1.5 font-medium text-foreground hover:underline"><ArrowLeft className="size-3.5" aria-hidden="true" />Back to sign in</button>}
               </p>
             </GlassSurface>
             <p className="mt-5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-              <LockKeyhole className="size-3.5" aria-hidden="true" /> Credentials stay on your OpenGTM deployment
+              <LockKeyhole className="size-3.5" aria-hidden="true" /> Credentials stay on your {PRODUCT_NAME} deployment
             </p>
           </div>
         </section>
 
         <footer className="gtm-login-credits pointer-events-none relative z-10 px-14 pb-5 text-center text-xs text-muted-foreground [&_a]:pointer-events-auto">
+          <p className="mb-1"><OriginCredit linkClassName="underline decoration-current/30 underline-offset-2 hover:text-foreground" />.</p>
           Inspired by{" "}
           <a href="https://dribbble.com/BagasPrayogo" target="_blank" rel="noreferrer" className="underline decoration-current/30 underline-offset-2 hover:text-foreground">Bagas Prayogo</a>
           {" "}(sign-in design) and{" "}

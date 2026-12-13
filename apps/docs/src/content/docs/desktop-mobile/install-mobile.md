@@ -1,15 +1,22 @@
 ---
 title: Install the mobile app
-description: Sideload the OpenGTM Android preview or run the iOS Simulator build, then connect it to your OpenGTM server over HTTPS.
+description: Sideload the OpenGTM Android preview or run the iOS Simulator build, then connect it to your SourceContacts Research server over HTTPS.
 sidebar:
   order: 2
 ---
 
-The mobile apps show the OpenGTM workbench on a phone. They always connect to
-an OpenGTM server: there is no backend on the phone. Offline, the app shows kept
+The mobile apps show the workbench on a phone. They always connect to a
+SourceContacts Research server: there is no backend on the phone. Offline, the app shows kept
 data and holds outreach drafts; other actions need a connection. The builds are
 previews and are not in an app store. Read the
 [support matrices](/desktop-mobile/support/) before you rely on one.
+
+:::note[Upstream builds]
+The desktop and mobile previews are built and published by the upstream
+[OpenGTM](https://github.com/debpalash/OpenGTM) project, so the downloads, file
+names and app name say OpenGTM. They connect to a SourceContacts Research server
+in the same way.
+:::
 
 ## Download
 

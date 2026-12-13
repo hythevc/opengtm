@@ -1,8 +1,19 @@
-# OpenGTM docs site
+# SourceContacts Research docs site
 
 Astro 7.3 + [Starlight](https://starlight.astro.build) + `starlight-openapi`.
-Published at **https://opengtm.palash.dev** as a Cloudflare Worker with static
-assets (see `wrangler.jsonc`).
+SourceContacts Research is based on [OpenGTM](https://github.com/debpalash/OpenGTM),
+licensed under AGPL-3.0. This fork has no docs domain yet. Set `DOCS_SITE_URL`
+(for example `DOCS_SITE_URL=https://docs.example.com bun run build`) when you
+build for a deploy: without it the build has no canonical URLs, sitemap or social
+preview image, and `public/llms.txt` links to the page sources in the repository.
+The deploy configuration (`wrangler.jsonc`, `.github/workflows/docs.yml`) is still
+the upstream one, which publishes **https://opengtm.palash.dev** as a Cloudflare
+Worker with static assets. Change it, and add the sitemap line to
+`public/robots.txt`, before deploying this fork's docs anywhere.
+
+Brand assets: `src/assets/sourcecontacts-*.svg` (outlined Geist, no font needed),
+`public/favicon.svg`, and the PNGs that `bun run favicons` and `bun run og`
+render from them.
 
 ```bash
 bun install                 # from the repo root (workspace)

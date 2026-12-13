@@ -25,6 +25,7 @@ import { LeaveGuardProvider } from "@/features/navigation/leave-guard-provider"
 import { DeepLinkNavigator } from "@/features/navigation/deep-link-navigator"
 import { PushSync } from "@/features/settings/push-settings"
 import { OfflineIndicator } from "@/components/offline-indicator"
+import { pageTitle } from "@/lib/brand"
 
 // Pages
 const OverviewPage = lazy(() => import("@/pages/overview"))
@@ -147,13 +148,15 @@ function AppContent() {
     const frame = requestAnimationFrame(focusTitle)
     return () => { cancelAnimationFrame(frame); observer.disconnect() }
   }, [location.pathname])
+  const title = getPageTitle(location.pathname)
+  useEffect(() => { document.title = pageTitle(title) }, [title])
   // The chat home paints a sky; the toolbar continues it.
   const isChatHome = location.pathname.replace(/\/$/, "") === "/chat" && !new URLSearchParams(location.search).get("id")
 
 
   return (
     <SidebarInset id="main-content" tabIndex={-1} className="gtm-launch h-screen overflow-hidden flex flex-col" data-sky={isChatHome || undefined}>
-      <PageHeader chatSlot={setChatSlot} title={getPageTitle(location.pathname)} area={getBreadcrumbRoot(location.pathname)} />
+      <PageHeader chatSlot={setChatSlot} title={title} area={getBreadcrumbRoot(location.pathname)} />
       <OfflineIndicator />
       <div className="flex-1 min-h-0 overflow-y-auto relative">
         {/* Keyed by top-level section: switching sections plays the page

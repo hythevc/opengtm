@@ -135,23 +135,27 @@ concurrency with `GO_WORKER_CONCURRENCY`.
 All Go images come from `apps/backend-go/Dockerfile`: `--target api` (with
 `--build-context web=apps/web`, so the UI is built with Bun and embedded),
 `worker`, `mcp`, `scheduler` (also carries the demo seed) and `migrate`. The
-browser service builds from `apps/browser-service`. Tagged releases publish
-multi-arch images to `ghcr.io/debpalash/opengtm-api`, `-worker`, `-mcp`,
-`-scheduler`, `-migrate` and `-browser`.
+browser service builds from `apps/browser-service`. Tagged releases of the
+upstream OpenGTM project publish multi-arch images to
+`ghcr.io/debpalash/opengtm-api`, `-worker`, `-mcp`, `-scheduler`, `-migrate`
+and `-browser`. Those images do not contain the SourceContacts Research
+changes, and this repository has published no images of its own yet.
 
 ## Upgrading
 
-Between 4.x releases, back up, then check out the new tag:
+Back up, then check out the commit you are moving to. This repository has no
+release tags of its own yet; its `v4.x` tags are the unmodified upstream
+OpenGTM releases.
 
 ```bash
-git fetch origin tag v4.0.0 && git checkout v4.0.0   # the release you are moving to
+git fetch origin && git checkout <commit>   # the tested commit you are moving to
 docker compose up -d --build   # migrate runs first, then the services restart
 ```
 
 Migrations are forward-only: rolling back means restoring the backup and running
-the previous release.
+the previous commit.
 
 **From 3.0.0 (Python), do not just start the new stack.** The upgrade needs the
 3.0.0 services stopped, a backup, two new secrets in `.env`, the `migrate` step
 and `migrate import-v3` for the SQLite stores. Follow
-[Upgrade an existing Python installation](https://github.com/debpalash/OpenGTM#upgrade-an-existing-python-installation).
+[Upgrade an existing Python installation](https://github.com/hythevc/opengtm#upgrade-an-existing-python-installation).

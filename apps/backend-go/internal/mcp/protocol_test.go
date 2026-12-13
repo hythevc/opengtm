@@ -189,8 +189,9 @@ func TestInitializeMatchesFixture(t *testing.T) {
 		f := loadFixture(t, rel)
 		c, cfg := idx.ctxFor(f)
 		got, ok := handle(NewServer(Deps{Cfg: cfg}, Registry{}), c, string(f.Request))
-		if !ok || got != pyBytes(t, f.Response) {
-			t.Errorf("%s:\n got: %s\nwant: %s", rel, got, pyBytes(t, f.Response))
+		// The recorded answer plus the SourceContacts display fields (brand_test.go).
+		if want := brandInitText(t, pyBytes(t, f.Response)); !ok || got != want {
+			t.Errorf("%s:\n got: %s\nwant: %s", rel, got, want)
 		}
 	}
 }

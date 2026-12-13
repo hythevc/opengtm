@@ -3,6 +3,7 @@ import {
   Compass, House, Megaphone, MessageSquare, Radar, Search, Send, Settings, Table2, Users, Zap,
   type LucideIcon,
 } from "lucide-react"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 export interface NavigationPage { to: string; key: string; icon: LucideIcon; label: string }
 export interface NavigationArea {
@@ -66,7 +67,7 @@ export const isNavigationActive = (pathname: string, destination: string) =>
 export const getNavigationArea = (pathname: string) =>
   NAVIGATION_AREAS.find(area => area.pages.some(page => isNavigationActive(pathname, page.to)))
 export const getPageTitle = (pathname: string) =>
-  ALL_NAVIGATION.find(item => isNavigationActive(pathname, item.to))?.label ?? "OpenGTM"
+  ALL_NAVIGATION.find(item => isNavigationActive(pathname, item.to))?.label ?? PRODUCT_NAME
 /** First breadcrumb: the area name. Home and Assistant are not areas, so a page
  * under them (or under no area) falls back to "Workspace". */
 export const getBreadcrumbRoot = (pathname: string) => {

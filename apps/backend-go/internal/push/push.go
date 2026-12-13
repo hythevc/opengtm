@@ -71,7 +71,7 @@ type Event struct {
 }
 
 // Title is the title of every notification.
-const Title = "OpenGTM"
+const Title = "SourceContacts Research"
 
 const maxDetailRunes = 80
 

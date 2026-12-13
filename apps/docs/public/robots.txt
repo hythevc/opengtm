@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://opengtm.palash.dev/sitemap-index.xml
+# The docs have no public domain yet. When they have one, add the absolute sitemap URL:
+# Sitemap: https://<docs domain>/sitemap-index.xml

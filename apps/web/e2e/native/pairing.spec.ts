@@ -111,7 +111,7 @@ test("a scanned link sends nothing until the user has seen the server address an
   const desk = await computer(backend)
   await page.goto("/")
   const mark = backend.seen.length
-  // The camera app opens OpenGTM with the link.
+  // The phone's camera opens the app with the link.
   const launched = await relaunch(context, page, { launchUrl: pairLink(backend.origin, desk.code) })
   const dialog = dialogOf(launched)
   await expect(dialog.getByTestId("pairing-server")).toHaveText(backend.origin)

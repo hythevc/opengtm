@@ -1,10 +1,13 @@
-/* OpenGTM workbench tokens. App-owned semantics bridge both existing primitive APIs. */
+/* SourceContacts Research workbench tokens. App-owned semantics bridge both
+   existing primitive APIs. Type and colour follow the SourceContacts client
+   portal: Geist and Geist Mono (bundled, see index.css), neutral greys and a
+   near-black primary. */
 :root,
 .light,
 .dark {
-  --gtm-font-sans: "Inter", "Segoe UI", sans-serif;
-  --gtm-font-display: "Manrope", "Inter", sans-serif;
-  --gtm-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --gtm-font-sans: "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --gtm-font-display: var(--gtm-font-sans);
+  --gtm-font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --t-font-family: var(--gtm-font-sans);
   --t-font-size-xxs: 0.75rem;
   --t-font-size-xs: 0.75rem;
@@ -66,79 +69,82 @@
 /* Surfaces are separated by tone, never by a line. Four neutral steps:
    canvas (page and sidebar) < surface (cards) < well (tiles, table heads)
    < raised (menus, dialogs). Border tokens are transparent on purpose; do not
-   reintroduce a visible border colour. Colour is reserved for links, focus
-   and status; the primary action is high-contrast neutral. */
+   reintroduce a visible border colour. The greys are the portal's neutral
+   scale (chroma 0). Colour is reserved for links, running work and status;
+   the primary action and the focus ring are the near-black (light) or
+   near-white (dark) primary. Every text pairing keeps WCAG AA 4.5:1 on each
+   surface, including hovered rows; control borders keep 3:1. */
 :root,
 .light {
-  --gtm-canvas: #f4f5f8;
+  --gtm-canvas: #f5f5f5;
   --gtm-surface: #ffffff;
-  --gtm-well: #edeef3;
+  --gtm-well: #eeeeee;
   --gtm-raised: #ffffff;
-  --gtm-text-primary: #17171a;
-  --gtm-text-secondary: #5c5c66;
+  --gtm-text-primary: #0a0a0a;
+  --gtm-text-secondary: #525252;
   --gtm-border-subtle: transparent;
-  --gtm-border-control: rgb(23 23 26 / 0.28);
-  --gtm-accent: #17171a;
-  --gtm-accent-foreground: #ffffff;
-  --gtm-accent-hover: #2e2e33;
-  --gtm-accent-pressed: #000000;
-  --gtm-link: #2f55d4;
-  --gtm-focus-ring: #2f55d4;
-  --gtm-selection: rgb(23 23 26 / 0.07);
+  --gtm-border-control: rgb(10 10 10 / 0.48);
+  --gtm-accent: #171717;
+  --gtm-accent-foreground: #fafafa;
+  --gtm-accent-hover: #262626;
+  --gtm-accent-pressed: #0a0a0a;
+  --gtm-link: #2c5f7c;
+  --gtm-focus-ring: #171717;
+  --gtm-selection: rgb(10 10 10 / 0.07);
   /* Hairlines only where cells must line up (the workbook grid). */
-  --gtm-grid-line: rgb(23 23 26 / 0.07);
-  --gtm-chart-purple: #7150ba;
-  --gtm-chart-teal: #167f87;
-  --gtm-success: #157347;
-  --gtm-success-surface: #e6f4ec;
-  --gtm-warning: #8a4b06;
-  --gtm-warning-surface: #fbf0d9;
-  --gtm-danger: #b42337;
+  --gtm-grid-line: rgb(10 10 10 / 0.08);
+  --gtm-chart-purple: #5b4a72;
+  --gtm-chart-teal: #2f6b66;
+  --gtm-success: #3d6046;
+  --gtm-success-surface: #eaf0eb;
+  --gtm-warning: #7a5c14;
+  --gtm-warning-surface: #faf2dc;
+  --gtm-danger: #96322e;
   --gtm-danger-foreground: #ffffff;
-  --gtm-danger-surface: #fbeaec;
-  --gtm-control-bezel: rgb(23 23 26 / 0.06);
-  --t-background-inverted-primary: #17171a;
-  --t-font-color-inverted: #fff;
-  --t-background-transparent-lighter: rgb(23 23 26 / 0.03);
-  --t-background-transparent-light: rgb(23 23 26 / 0.05);
-  --t-background-transparent-medium: rgb(23 23 26 / 0.08);
-  --gtm-shadow-card: 0 1px 2px rgb(23 23 26 / 0.04);
-  --gtm-shadow-popover: 0 10px 32px rgb(23 23 26 / 0.14), 0 1px 3px rgb(23 23 26 / 0.08);
-  --gtm-shadow-window: 0 24px 80px rgb(23 23 26 / 0.2), 0 2px 6px rgb(23 23 26 / 0.08);
+  --gtm-danger-surface: #fbebe9;
+  --gtm-control-bezel: rgb(10 10 10 / 0.06);
+  --t-background-inverted-primary: #171717;
+  --t-font-color-inverted: #fafafa;
+  --t-background-transparent-lighter: rgb(10 10 10 / 0.03);
+  --t-background-transparent-light: rgb(10 10 10 / 0.05);
+  --t-background-transparent-medium: rgb(10 10 10 / 0.08);
+  --gtm-shadow-card: 0 1px 2px rgb(10 10 10 / 0.04);
+  --gtm-shadow-popover: 0 10px 32px rgb(10 10 10 / 0.12), 0 1px 3px rgb(10 10 10 / 0.08);
+  --gtm-shadow-window: 0 24px 80px rgb(10 10 10 / 0.18), 0 2px 6px rgb(10 10 10 / 0.08);
 }
 
 .dark {
-  --gtm-canvas: #101115;
-  --gtm-surface: #191a20;
-  --gtm-well: #22242c;
-  --gtm-raised: #2b2d36;
-  --gtm-text-primary: #ededf0;
-  --gtm-text-secondary: #a1a1ab;
+  --gtm-canvas: #0a0a0a;
+  --gtm-surface: #171717;
+  --gtm-well: #212121;
+  --gtm-raised: #262626;
+  --gtm-text-primary: #fafafa;
+  --gtm-text-secondary: #a3a3a3;
   --gtm-border-subtle: transparent;
-  --gtm-border-control: rgb(237 237 240 / 0.3);
-  --gtm-accent: #ededf0;
-  --gtm-accent-foreground: #111114;
-  --gtm-accent-hover: #ffffff;
-  --gtm-accent-pressed: #d4d4d9;
-  --gtm-link: #a9bcff;
-  --gtm-focus-ring: #a9bcff;
-  --gtm-selection: rgb(237 237 240 / 0.08);
-  --gtm-grid-line: rgb(237 237 240 / 0.07);
-  --gtm-chart-purple: #c4afff;
-  --gtm-chart-teal: #7dd4db;
-  --gtm-success: #8ed8b0;
-  --gtm-success-surface: #16301f;
-  --gtm-warning: #f5cb83;
-  --gtm-warning-surface: #33290f;
-  --gtm-danger: #ffb1b8;
-  --gtm-danger-foreground: #3d1a22;
-  --gtm-danger-surface: #3d1a22;
-  --gtm-control-bezel: rgb(237 237 240 / 0.07);
-  --t-background-inverted-primary: #ededf0;
-  --t-font-color-inverted: #17171a;
-  --t-background-transparent-lighter: rgb(237 237 240 / 0.03);
-  --t-background-transparent-light: rgb(237 237 240 / 0.055);
-  --t-background-transparent-medium: rgb(237 237 240 / 0.09);
+  --gtm-border-control: rgb(250 250 250 / 0.36);
+  --gtm-accent: #e5e5e5;
+  --gtm-accent-foreground: #171717;
+  --gtm-accent-hover: #f5f5f5;
+  --gtm-accent-pressed: #d4d4d4;
+  --gtm-link: #9cb4ca;
+  --gtm-focus-ring: #e5e5e5;
+  --gtm-selection: rgb(250 250 250 / 0.08);
+  --gtm-grid-line: rgb(250 250 250 / 0.08);
+  --gtm-chart-purple: #a698b9;
+  --gtm-chart-teal: #8bb8b4;
+  --gtm-success: #86ae90;
+  --gtm-success-surface: #1f2a22;
+  --gtm-warning: #cbaa63;
+  --gtm-warning-surface: #2c2617;
+  --gtm-danger: #dc9a91;
+  --gtm-danger-foreground: #171717;
+  --gtm-danger-surface: #321f1d;
+  --gtm-control-bezel: rgb(250 250 250 / 0.07);
+  --t-background-inverted-primary: #e5e5e5;
+  --t-font-color-inverted: #171717;
+  --t-background-transparent-lighter: rgb(250 250 250 / 0.03);
+  --t-background-transparent-light: rgb(250 250 250 / 0.055);
+  --t-background-transparent-medium: rgb(250 250 250 / 0.09);
   --gtm-shadow-card: 0 1px 2px rgb(0 0 0 / 0.2);
   --gtm-shadow-popover: 0 12px 36px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.3);
   --gtm-shadow-window: 0 24px 80px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);

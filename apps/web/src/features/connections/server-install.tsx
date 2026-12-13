@@ -4,9 +4,10 @@ import { connectTo, type ServerInstalled, type ServerInstall } from "@/lib/nativ
 import { ConnectionHeader } from "./connection-header"
 import { GlassSurface } from "./glass-surface"
 import { useDarkCaption } from "./use-dark-caption"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 const stages: Record<string,string> = {
-  connect: "Connecting over SSH…", preflight: "Checking the server…", transfer: "Uploading OpenGTM…",
+  connect: "Connecting over SSH…", preflight: "Checking the server…", transfer: `Uploading the ${PRODUCT_NAME} server…`,
   build: "Building and starting services…", health: "Checking backend health…",
 }
 

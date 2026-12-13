@@ -275,7 +275,7 @@ func ListenSSE(ctx context.Context, h http.Handler, host string, port int) error
 	if !loopbackAddr(host) {
 		kind = "NON-LOOPBACK override"
 	}
-	fmt.Fprintf(os.Stderr, "OpenGTM MCP SSE server on http://%s:%d (%s, bearer-auth)\n", host, port, kind)
+	fmt.Fprintf(os.Stderr, "%s MCP SSE server on http://%s:%d (%s, bearer-auth)\n", ServerTitle, host, port, kind)
 	return serveSSE(ctx, h, ln)
 }
 

@@ -9,6 +9,7 @@ import {
   mappingWarnings,
   MAPPING_GROUPS
 } from "./mapping"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 export function ColumnMapping({
   inspection,
@@ -168,7 +169,7 @@ export function ColumnMapping({
                   </div>
                   <div className="import-target-column">
                     <label htmlFor={`${id}-${index}`}>
-                      OpenGTM field · {mappingGroup(target, kind)}
+                      {PRODUCT_NAME} field · {mappingGroup(target, kind)}
                       <span className="sr-only"> for {column.name}</span>
                     </label>
                     <Input

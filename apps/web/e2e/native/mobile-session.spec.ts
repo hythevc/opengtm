@@ -22,7 +22,7 @@ test.beforeEach(async ({ context }) => {
     (window as unknown as Record<string, unknown>).CapacitorCustomPlatform = { name: "e2e", plugins: {} }
     localStorage.setItem("theme", "light")
   })
-  // Nothing outside this machine: the launcher's GitHub star counts would make the pages depend on the network.
+  // Nothing outside this machine: the pages must not depend on the network.
   await context.route(
     url => !["127.0.0.1", "localhost"].includes(url.hostname) && url.protocol.startsWith("http"),
     route => route.abort("blockedbyclient")

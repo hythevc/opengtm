@@ -1,5 +1,7 @@
 // Code generated from legacy/python apps/api/services/mcp/tools.py TOOL_SPECS; DO NOT EDIT.
 // Verified byte for byte against testdata/mcp tools/list fixtures.
+// SourceContacts Research changes one description by hand: find_leads says "the workspace
+// database" where the generated text named the upstream product.
 
 package mcp
 
@@ -16,7 +18,7 @@ var Specs = []ToolSpec{
 	{
 		Name:        "find_leads",
 		Capability:  CapLeadsRead,
-		Description: "Search for leads in the OpenGTM database by company, city, industry, tier, or keyword. Returns matching leads with contact info and scores.",
+		Description: "Search for leads in the workspace database by company, city, industry, tier, or keyword. Returns matching leads with contact info and scores.",
 		InputSchema: pyjson.NewObj(
 			"type", "object",
 			"properties", pyjson.NewObj(

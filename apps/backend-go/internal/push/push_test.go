@@ -25,7 +25,7 @@ func TestLockScreenTextIsGenericUnlessTheDeviceAskedForDetails(t *testing.T) {
 		{Event{Kind: EventRunCompleted}, true, "A run finished."},
 	} {
 		m := messageFor(tc.e, "ws-1", Device{Token: "tok", Origin: "https://gtm.example.org", ShowDetails: tc.showDetails})
-		if m.Title != "OpenGTM" || m.Body != tc.want {
+		if m.Title != "SourceContacts Research" || m.Body != tc.want {
 			t.Errorf("%s details=%v: %q / %q, want body %q", tc.e.Kind, tc.showDetails, m.Title, m.Body, tc.want)
 		}
 	}

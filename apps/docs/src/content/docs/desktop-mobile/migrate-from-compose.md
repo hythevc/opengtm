@@ -65,7 +65,7 @@ If the local engine has never been started, the command installs it first. It
 then:
 
 1. Restores the archive into a new private PostgreSQL 16 database.
-2. Checks the schema version. An archive from a newer OpenGTM than this Desktop
+2. Checks the schema version. An archive from a newer backend than this Desktop
    is refused, and nothing is kept: update Desktop and run the import again. An
    older schema is upgraded with the engine's own migrations.
 3. Stores the server's `SECRET_KEY` (and `SECRETS_MASTER_KEY`) as the engine's
@@ -118,7 +118,7 @@ That backup contains the engine's keys, including the server's `SECRET_KEY`.
 | --- | --- |
 | Provider keys, SMTP, SSO and other settings that exist only as variables in `.env` | Not imported. Enter provider keys in **Settings → Enrichment** (data providers) and **Settings → AI Providers** (models). Keys saved there on the server are in the database and do come across. |
 | Default model provider | The local engine uses its bundled model by default. |
-| `AUTOMATIONS_ENABLED`, `OUTREACH_PUBLIC_BASE_URL` | Outreach delivery is off until you give the engine a public origin. See the [native app guide](https://github.com/debpalash/OpenGTM/blob/main/apps/native/README.md#try-the-global-100-demo). |
+| `AUTOMATIONS_ENABLED`, `OUTREACH_PUBLIC_BASE_URL` | Outreach delivery is off until you give the engine a public origin. See the [native app guide](https://github.com/hythevc/opengtm/blob/main/apps/native/README.md#try-the-global-100-demo). |
 | Database passwords, `INTERNAL_SERVICE_TOKEN`, `BROWSER_SERVICE_TOKEN` | Replaced by new engine credentials. |
 | Live progress in Redis | Not copied. |
 

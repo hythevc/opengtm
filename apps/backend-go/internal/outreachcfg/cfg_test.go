@@ -53,7 +53,7 @@ func set(t *testing.T, r *secrets.Resolver, ws, k, v string) {
 func TestLoadSMTPDefaults(t *testing.T) {
 	r := newRes(t, newStore(), map[string]string{"SMTP_HOST": "smtp.example.com", "SMTP_EMAIL": "a@b.co", "SMTP_PASSWORD": "pw"})
 	c := LoadSMTP(context.Background(), r, "w1")
-	if c.Host != "smtp.example.com" || c.Port != 587 || c.FromName != "OpenGTM" || !c.UseTLS || c.MaxPerHour != 50 {
+	if c.Host != "smtp.example.com" || c.Port != 587 || c.FromName != "SourceContacts" || !c.UseTLS || c.MaxPerHour != 50 {
 		t.Fatalf("defaults: %+v", c)
 	}
 	if !c.Configured() {

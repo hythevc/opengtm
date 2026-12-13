@@ -194,7 +194,7 @@ test("a refused permission leaves notifications off", async ({ page }) => {
   await page.goto("/settings?tab=notifications")
   const toggle = page.getByRole("switch", { name: "Notify this phone" })
   await toggle.click()
-  await expect(page.getByRole("alert").filter({ hasText: "turned off for OpenGTM" })).toBeVisible()
+  await expect(page.getByRole("alert").filter({ hasText: "turned off for this app" })).toBeVisible()
   await expect(toggle).not.toBeChecked()
   expect(backend.devices.size).toBe(0)
   expect(await shellCalls(page)).not.toContain("PushNotifications.register")

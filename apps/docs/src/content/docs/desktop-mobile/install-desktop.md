@@ -10,6 +10,13 @@ Windows x64 it can also run the whole backend on your computer. The desktop
 builds are previews: read the [support matrices](/desktop-mobile/support/)
 before you rely on one.
 
+:::note[Upstream builds]
+The desktop and mobile previews are built and published by the upstream
+[OpenGTM](https://github.com/debpalash/OpenGTM) project, so the downloads, file
+names and app name say OpenGTM. They connect to a SourceContacts Research server
+in the same way.
+:::
+
 ## Download
 
 Open the [OpenGTM Desktop releases](https://github.com/debpalash/OpenGTM/releases?q=OpenGTM+Desktop&expanded=true)
@@ -55,7 +62,7 @@ PostgreSQL 16, Redis, the browser service and a small local model. Closing the
 window leaves jobs running. **Workspace → Stop local engine** stops them.
 Startup logs are in `%LOCALAPPDATA%\OpenGTM`.
 
-Already running OpenGTM with Docker Compose? You can
+Already running SourceContacts Research with Docker Compose? You can
 [move that installation into Desktop](/desktop-mobile/migrate-from-compose/).
 
 ## macOS
@@ -78,7 +85,7 @@ local engine.
 | Choice | What it does |
 | --- | --- |
 | **This computer** | Windows x64 only. Starts the local engine. The API listens on `127.0.0.1:43123`. |
-| **Connect to a server** | Enter the HTTPS origin of an OpenGTM server, for example `https://gtm.example.org`, and sign in with an account on that server. |
+| **Connect to a server** | Enter the HTTPS origin of a SourceContacts Research server, for example `https://gtm.example.org`, and sign in with an account on that server. |
 | **Install on a server via SSH** | Installs the Compose stack on a Linux host that already runs Docker with Compose v2, then opens it. |
 
 Each window keeps one backend and its own login. **Workspace → New connection
@@ -115,6 +122,6 @@ To restore on a new x64 Windows installation, run
 local engine. Restored jobs stay paused until you stop the engine, run
 `opengtm engine resume-restored-jobs` and start it again.
 
-The [native app guide](https://github.com/debpalash/OpenGTM/blob/main/apps/native/README.md)
+The [native app guide](https://github.com/hythevc/opengtm/blob/main/apps/native/README.md)
 in the repository covers agent access, the Global 100 demo and building from
 source.

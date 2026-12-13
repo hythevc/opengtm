@@ -79,7 +79,7 @@ func jsonEqual(t *testing.T, got []byte, want string) {
 }
 
 var runMessage = Message{
-	Token: "device-token-1", Title: "OpenGTM", Body: "A run finished.", CollapseKey: "run:abc123",
+	Token: "device-token-1", Title: "SourceContacts Research", Body: "A run finished.", CollapseKey: "run:abc123",
 	Data: map[string]string{"event": "run.completed", "path": "/agents/abc123", "workspace": "ws-1", "server": "https://gtm.example.org"},
 }
 
@@ -146,7 +146,7 @@ func TestFCMSendsTheServiceAccountGrantThenTheV1Message(t *testing.T) {
 	}
 	jsonEqual(t, sr.Body, `{"message":{
 		"token":"device-token-1",
-		"notification":{"title":"OpenGTM","body":"A run finished."},
+		"notification":{"title":"SourceContacts Research","body":"A run finished."},
 		"data":{"event":"run.completed","path":"/agents/abc123","workspace":"ws-1","server":"https://gtm.example.org"},
 		"android":{"collapse_key":"run:abc123","ttl":"86400s","priority":"HIGH","notification":{"channel_id":"opengtm-activity"}}
 	}}`)
@@ -275,7 +275,7 @@ func TestAPNsSendsTheProviderTokenRequestOverHTTP2(t *testing.T) {
 		t.Fatalf("provider token claims: %v", claims)
 	}
 	jsonEqual(t, r.Body, `{
-		"aps":{"alert":{"title":"OpenGTM","body":"A run finished."},"sound":"default","thread-id":"run:abc123"},
+		"aps":{"alert":{"title":"SourceContacts Research","body":"A run finished."},"sound":"default","thread-id":"run:abc123"},
 		"event":"run.completed","path":"/agents/abc123","workspace":"ws-1","server":"https://gtm.example.org"
 	}`)
 }

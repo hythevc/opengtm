@@ -1,33 +1,39 @@
-# OpenGTM
+# SourceContacts Research
 
-> OpenGTM is a free, open-source, self-hosted alternative to Clay for GTM teams.
+> SourceContacts Research is the SourceContacts research workbench, a
+> self-hosted, open-source alternative to Clay for GTM teams. It is based on
+> OpenGTM (https://github.com/debpalash/OpenGTM), licensed under AGPL-3.0.
 > It sources leads, enriches workbook rows through provider waterfalls, runs
 > cited AI research, tracks buying signals, and sends results to CRMs, Sheets,
 > webhooks, Airtable, Salesforce, HubSpot, and email sequencers.
 
-Documentation: https://opengtm.palash.dev/
-Full documentation in one file: https://opengtm.palash.dev/llms-full.txt
-Source code: https://github.com/debpalash/OpenGTM
+The docs site has no public domain yet, so the links below point to the page
+sources in the repository.
+
+Documentation: https://github.com/hythevc/opengtm/tree/main/apps/docs
+Full documentation in one file: https://github.com/hythevc/opengtm/blob/main/apps/docs/public/llms-full.txt
+Source code: https://github.com/hythevc/opengtm
+Based on: OpenGTM, https://github.com/debpalash/OpenGTM
 License: GNU AGPL v3
-REST API: https://opengtm.palash.dev/api/
+REST API: https://github.com/hythevc/opengtm/blob/main/apps/docs/openapi/openapi.json
 
 ## Start here
 
-- Introduction: https://opengtm.palash.dev/getting-started/introduction/
-- Docker quickstart: https://opengtm.palash.dev/getting-started/quickstart/
-- Desktop app install: https://opengtm.palash.dev/desktop-mobile/install-desktop/
-- Mobile app install: https://opengtm.palash.dev/desktop-mobile/install-mobile/
-- Desktop and mobile support matrices: https://opengtm.palash.dev/desktop-mobile/support/
-- First workbook: https://opengtm.palash.dev/getting-started/first-workbook/
-- OpenGTM vs. Clay: https://opengtm.palash.dev/compare/clay-alternative/
-- Provider guide: https://opengtm.palash.dev/guides/providers/
-- Spend controls: https://opengtm.palash.dev/concepts/spend/
-- Architecture: https://opengtm.palash.dev/reference/architecture/
-- Security: https://opengtm.palash.dev/self-hosting/security/
+- Introduction: https://github.com/hythevc/opengtm/blob/main/apps/docs/src/content/docs/getting-started/introduction.md
+- Docker quickstart: https://github.com/hythevc/opengtm/blob/main/apps/docs/src/content/docs/getting-started/quickstart.md
+- Desktop app install: https://github.com/hythevc/opengtm/blob/main/apps/docs/src/content/docs/desktop-mobile/install-desktop.md
+- Mobile app install: https://github.com/hythevc/opengtm/blob/main/apps/docs/src/content/docs/desktop-mobile/install-mobile.md
+- Desktop and mobile support matrices: https://github.com/hythevc/opengtm/blob/main/apps/docs/src/content/docs/desktop-mobile/support.md
+- First workbook: https://github.com/hythevc/opengtm/blob/main/apps/docs/src/content/docs/getting-started/first-workbook.md
+- SourceContacts Research vs. Clay: https://github.com/hythevc/opengtm/blob/main/apps/docs/src/content/docs/compare/clay-alternative.md
+- Provider guide: https://github.com/hythevc/opengtm/blob/main/apps/docs/src/content/docs/guides/providers.md
+- Spend controls: https://github.com/hythevc/opengtm/blob/main/apps/docs/src/content/docs/concepts/spend.md
+- Architecture: https://github.com/hythevc/opengtm/blob/main/apps/docs/src/content/docs/reference/architecture.md
+- Security: https://github.com/hythevc/opengtm/blob/main/apps/docs/src/content/docs/self-hosting/security.md
 
 ## Canonical facts
 
-- OpenGTM is self-hostable and licensed under AGPLv3.
+- SourceContacts Research is self-hostable and licensed under AGPLv3, like OpenGTM, which it is based on.
 - Users bring their own LLM, enrichment, and destination credentials.
 - A run estimate shows an estimated best-to-worst provider cost before execution.
 - A per-workbook spend ceiling (default: unlimited) refuses paid provider calls that would exceed it.
@@ -37,6 +43,7 @@ REST API: https://opengtm.palash.dev/api/
   available: Overview, Install Global 100 demo, or the optional `demo` Compose
   profile after first-run setup.
 - Desktop (Windows, macOS, Linux) and mobile (Android, iOS) apps are previews that
-  connect to a server you host.
-- OpenGTM is not a drop-in replica of every Clay feature. See the repository
+  connect to a server you host. The upstream OpenGTM project publishes them under
+  the OpenGTM name.
+- SourceContacts Research is not a drop-in replica of every Clay feature. See the repository
   roadmap for current limitations.

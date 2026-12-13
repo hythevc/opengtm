@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 import { llmProviders } from "./fixtures/real-shapes"
-import { installMocks } from "./helpers"
+import { installMocks, runAxe } from "./helpers"
 
 test.use({ viewport: { width: 320, height: 720 }, hasTouch: true, isMobile: true })
 test.beforeEach(async ({ page }) => installMocks(page, "light"))
@@ -12,12 +12,26 @@ test("the phone settings picker reaches every section without sideways scrolling
   await page.goto("/settings?tab=email")
   const picker = page.getByRole("combobox", { name: "Settings section" })
   await expect(picker).toHaveValue("email")
-  await expect(picker.locator("option")).toHaveCount(8)
+  await expect(picker.locator("option")).toHaveCount(9)
   await picker.selectOption("pipeline")
   await expect(page.getByLabel("Retries", { exact: true })).toHaveValue("1")
   await expect(page.getByRole("tablist", { name: "Settings sections" })).toHaveCount(0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
+
+for (const theme of ["light", "dark"] as const) {
+  test(`the About section credits the origin and links to the source code (${theme})`, async ({ page }) => {
+    await page.addInitScript(t => localStorage.setItem("theme", t), theme)
+    await page.goto("/settings?tab=about")
+    await expect(page.locator("html")).toHaveClass(new RegExp(theme))
+    await expect(page.getByText("SourceContacts Research")).toBeVisible()
+    await expect(page.getByRole("link", { name: "Source code" })).toHaveAttribute("href", "https://github.com/hythevc/opengtm")
+    await expect(page.getByRole("link", { name: "OpenGTM" })).toHaveAttribute("href", "https://github.com/debpalash/OpenGTM")
+    await expect(page.getByRole("link", { name: "AGPL-3.0" })).toBeVisible()
+    await expect(page.getByRole("link", { name: "Geist and Geist Mono" })).toHaveAttribute("href", "/licenses/geist.txt")
+    expect((await runAxe(page)).filter(v => v.impact === "serious" || v.impact === "critical")).toEqual([])
+  })
+}
 
 test("filtering a folded provider catalog preserves unsaved changes", async ({ page }) => {
   const more = Array.from({ length: 8 }, (_, i) => ({ ...llmProviders.providers[1], id: "extra-" + i, name: "Provider " + i }))

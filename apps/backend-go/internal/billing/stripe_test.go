@@ -174,7 +174,7 @@ func TestCheckoutFormEncoding(t *testing.T) {
 		"mode":                                          "payment",
 		"line_items[0][price_data][currency]":           "usd",
 		"line_items[0][price_data][unit_amount]":        "2500",
-		"line_items[0][price_data][product_data][name]": "OpenGTM enrichment credits",
+		"line_items[0][price_data][product_data][name]": "SourceContacts Research enrichment credits",
 		"line_items[0][quantity]":                       "1",
 		"metadata[workspace_id]":                        "ws-1",
 		"metadata[credit_usd]":                          "25.0",
