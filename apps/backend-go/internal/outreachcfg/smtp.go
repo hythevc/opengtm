@@ -130,7 +130,7 @@ func LoadSMTP(ctx context.Context, r *secrets.Resolver, workspaceID string) SMTP
 		Password:     config.Secret(pw),
 		Mixed:        mixed,
 		HostPlatform: host != "" && !hostWS, EmailPlatform: email != "" && !emailWS,
-		FromName:   g.get("SMTP_FROM_NAME", "OpenGTM"),
+		FromName:   g.get("SMTP_FROM_NAME", "SourceContacts"),
 		UseTLS:     g.get("SMTP_USE_TLS", "1") == "1",
 		MaxPerHour: g.num("SMTP_MAX_PER_HOUR", "50"),
 	}

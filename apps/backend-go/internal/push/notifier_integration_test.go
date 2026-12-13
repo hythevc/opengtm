@@ -158,7 +158,7 @@ func TestDeliverReachesOnlySubscribedDevicesOfTheWorkspace(t *testing.T) {
 		t.Fatalf("ios sends: %v", got)
 	}
 	wantData := map[string]string{"event": "run.failed", "path": "/agents/job1", "workspace": "push-it-a", "server": origin}
-	if m := android.sent[0]; m.Body != "A run failed." || m.Title != "OpenGTM" || !reflect.DeepEqual(m.Data, wantData) || m.CollapseKey != "run:job1" {
+	if m := android.sent[0]; m.Body != "A run failed." || m.Title != "SourceContacts Research" || !reflect.DeepEqual(m.Data, wantData) || m.CollapseKey != "run:job1" {
 		t.Fatalf("android message (details off): %+v", m)
 	}
 	if m := ios.sent[0]; m.Body != "Run failed: staffing agencies in Austin" || !reflect.DeepEqual(m.Data, wantData) {

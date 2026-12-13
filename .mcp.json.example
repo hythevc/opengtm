@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "sourcecontacts": {
+      "type": "stdio",
+      "command": "./bin/opengtm-mcp",
+      "args": [],
+      "env": {
+        "DATABASE_URL": "${GO_DATABASE_URL}",
+        "SECRET_KEY": "${SECRET_KEY}",
+        "SECRETS_MASTER_KEY": "${SECRETS_MASTER_KEY}",
+        "OPENGTM_MCP_TOKEN": "${OPENGTM_MCP_TOKEN}",
+        "MCP_REQUIRE_AUTH": "true",
+        "MCP_WRITE_ENABLED": "false"
+      }
+    }
+  }
+}

@@ -186,7 +186,7 @@ func Create(ctx context.Context, tx pgx.Tx, r Request) (*wbcrud.Obj, error) {
 	sentences := []string{
 		"Hi " + firstName + ",",
 		"I came across your work in " + rolePhrase + " at " + company + " while researching partnership teams.",
-		"I would like to compare notes on whether OpenGTM's evidence-backed account research and workflow automation could support your team.",
+		"I would like to compare notes on whether researched buyer contacts from SourceContacts, each checked by a person, could support your team.",
 		"Would you be open to a brief conversation next week?",
 		"Best,",
 	}

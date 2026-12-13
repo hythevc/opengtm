@@ -1,10 +1,10 @@
 /* Ink line art (koniu-inspired), shared by the sign-in scene and the chat mascot. */
 .gtm-ink {
-  --scene-ink: #1b1b1f;
-  --scene-paper: #f3f6fa;     /* cool paper, as in the references */
-  --scene-tint: #dce7f5;
-  --scene-muted: #5f6368;
-  --scene-accent: #1f7ae0;
+  --scene-ink: #171717;
+  --scene-paper: #f5f5f5;
+  --scene-tint: #e5e5e5;
+  --scene-muted: #525252;
+  --scene-accent: #404040;
   --scene-line: 2.5;
 }
 .gtm-ink .scene-sketch { filter: url(#gtm-pencil); }

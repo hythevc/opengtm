@@ -3,7 +3,7 @@ import { roleLabel } from "@/lib/role-label"
 import { useConfirm } from "@/components/dialog-provider"
 import { NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom"
 import {
-  ArrowUp, Building2, Check, ChevronRight, ChevronsUpDown, Keyboard, LogOut, Monitor, Moon,
+  ArrowUp, Building2, Check, ChevronRight, ChevronsUpDown, Code, Info, Keyboard, LogOut, Monitor, Moon,
   MoreHorizontal, Search, SquarePen, Sun, Trash2,
 } from "lucide-react"
 import { toast } from "@/lib/notify"
@@ -30,6 +30,8 @@ import { NAVIGATION_AREAS, isNavigationActive, OPEN_COMMAND_MENU_EVENT, OPEN_SHO
 import { NavAreas, useAreaDisclosure } from "./nav-areas"
 import "./shell.css"
 import { connection } from "@/lib/native-connection"
+import { BrandMark } from "@/components/brand"
+import { PRODUCT_NAME, SOURCE_CODE_URL } from "@/lib/brand"
 
 const RECENT_LIMIT = 8
 const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform)
@@ -102,11 +104,11 @@ export function AppSidebar() {
       {/* Workspace switcher (shadcn "team switcher") */}
       <SidebarMenu><SidebarMenuItem>
         <DropdownMenu>
-          <DropdownMenuTrigger title="Switch workspace" aria-label={iconOnly ? "Switch workspace, " + (activeWorkspace?.name ?? "OpenGTM") : undefined} disabled={switching} aria-busy={switching}
+          <DropdownMenuTrigger title="Switch workspace" aria-label={iconOnly ? "Switch workspace, " + (activeWorkspace?.name ?? PRODUCT_NAME) : undefined} disabled={switching} aria-busy={switching}
             render={<SidebarMenuButton size="lg" className="data-popup-open:bg-sidebar-accent" />}>
-            <span className="gtm-shell-logo"><img src="/opengtm-mark-v8.svg" alt="" /></span>
+            <span className="gtm-shell-logo"><BrandMark /></span>
             <span className="grid min-w-0 flex-1 text-left leading-tight">
-              <span className="truncate text-sm font-semibold">{serverLabel ? activeWorkspace?.name ?? "OpenGTM" : "OpenGTM"}</span>
+              <span className="truncate text-sm font-semibold">{serverLabel ? activeWorkspace?.name ?? PRODUCT_NAME : PRODUCT_NAME}</span>
               <span className="truncate text-xs text-muted-foreground" title={connection ?? undefined}>{serverLabel ?? activeWorkspace?.name ?? "No workspace"}</span>
             </span>
             <ChevronsUpDown className="ml-auto size-4 opacity-50" aria-hidden="true" />
@@ -254,6 +256,13 @@ export function AppSidebar() {
                 </DropdownMenuRadioGroup>
               </DropdownMenuSubContent>
             </DropdownMenuSub>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem onClick={() => go("/settings?tab=about")}><Info aria-hidden="true" />About {PRODUCT_NAME}</DropdownMenuItem>
+              <DropdownMenuItem render={<a href={SOURCE_CODE_URL} target="_blank" rel="noreferrer" />}>
+                <Code aria-hidden="true" />Source code
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => void logout()}><LogOut aria-hidden="true" />Sign out</DropdownMenuItem>
           </DropdownMenuContent>

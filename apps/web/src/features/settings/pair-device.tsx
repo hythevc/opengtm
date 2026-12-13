@@ -137,8 +137,8 @@ export function PairDevice({ account, onPaired }: { account: string; onPaired: (
         : pairing.status === "pending" ? <div className="flex flex-wrap items-start gap-4">
           <QrCode value={pairingLink(server, code.current)} label="Pairing QR code" className="size-44 shrink-0 rounded-md border" />
           <div className="min-w-0 flex-1 space-y-2">
-            <p>Scan this code with your phone’s camera and open it in OpenGTM. The phone shows the server address and asks before it connects.</p>
-            <p>If the camera does not offer to open OpenGTM, open the app, choose <strong>Pair with a computer</strong> and enter the server address above and this code:<br />
+            <p>Scan this code with your phone’s camera and open it in the app. The phone shows the server address and asks before it connects.</p>
+            <p>If the camera does not offer to open the app, open it yourself, choose <strong>Pair with a computer</strong> and enter the server address above and this code:<br />
               <code className="text-base font-semibold tracking-wider" data-testid="pair-code">{formatPairingCode(code.current)}</code></p>
             <p className="text-xs text-muted-foreground" role="timer" aria-live="off">It works once and expires in {remaining(pairing.expires_at, now)}.</p>
           </div>

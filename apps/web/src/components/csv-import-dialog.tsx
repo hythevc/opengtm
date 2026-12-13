@@ -3,6 +3,7 @@ import { AlertTriangle, ArrowRight, FileSpreadsheet, Loader2, Upload, X } from "
 import type { ColumnConfig, CsvImportOptions } from "@/lib/workbook-api"
 import { NativeSelect } from "@/components/ui/native-select"
 import { Button } from "@/components/ui/button"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 const STANDARD_FIELDS = [
   ["company", "Company"], ["website", "Website / domain"], ["email", "Email"],
@@ -122,7 +123,7 @@ export function CsvImportDialog({ draft, columns, importing, onClose, onImport }
 
         <div className="overflow-y-auto px-5 py-3">
           <div className="mb-2 grid grid-cols-[minmax(0,1fr)_24px_minmax(0,1fr)] items-center gap-2 px-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            <span>CSV column</span><span /><span>OpenGTM column</span>
+            <span>CSV column</span><span /><span>{PRODUCT_NAME} column</span>
           </div>
           <div className="space-y-1.5">
             {draft.fields.map(header => (
@@ -148,7 +149,7 @@ export function CsvImportDialog({ draft, columns, importing, onClose, onImport }
           {mappingSummary.merged && (
             <div className="mt-3 flex gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
               <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
-              <span>Multiple CSV columns map to the same OpenGTM field. The first populated value in each row will be kept.</span>
+              <span>Multiple CSV columns map to the same {PRODUCT_NAME} field. The first populated value in each row will be kept.</span>
             </div>
           )}
         </div>

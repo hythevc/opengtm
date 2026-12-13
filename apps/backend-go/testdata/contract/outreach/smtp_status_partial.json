@@ -11,7 +11,7 @@
     "body": {
       "configured": false,
       "email": "sender@contract.example.com",
-      "from_name": "OpenGTM",
+      "from_name": "SourceContacts",
       "host": "127.0.0.1",
       "max_per_hour": 50
     },

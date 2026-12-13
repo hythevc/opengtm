@@ -11,7 +11,7 @@
     "body": {
       "configured": false,
       "email": null,
-      "from_name": "OpenGTM",
+      "from_name": "SourceContacts",
       "host": null,
       "max_per_hour": 50
     },

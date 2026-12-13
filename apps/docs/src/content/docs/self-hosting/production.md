@@ -1,6 +1,6 @@
 ---
 title: Production checklist
-description: What to change before exposing an OpenGTM install to a network you do not fully control.
+description: What to change before exposing a SourceContacts Research install to a network you do not fully control.
 sidebar:
   order: 3
 ---
@@ -68,10 +68,12 @@ operations log.
   but add nothing.
 - **Keep PostgreSQL and Redis private.** Compose binds them to loopback for
   host administration; do not publish them on a LAN interface.
-- **Pin a release.** Deploy from a release tag (or the tagged
-  `ghcr.io/debpalash/opengtm-*` images) rather than `main` or `latest`; the
-  `migrate` service applies schema changes with the owner role before the
-  runtime services start.
+- **Pin a commit.** Deploy a commit you have recorded and tested rather than
+  whatever `main` points to on the day. This repository has no release tags or
+  published images of its own yet: its `v4.x` tags and the
+  `ghcr.io/debpalash/opengtm-*` images are the unmodified upstream OpenGTM
+  releases. The `migrate` service applies schema changes with the owner role
+  before the runtime services start.
 - **Rotate provider keys per workspace.** Keys entered in
   **Settings → AI Providers** and **Settings → Enrichment** are encrypted per workspace and never placed in queue
   payloads; prefer them over global `.env` keys when more than one team shares
@@ -82,11 +84,11 @@ operations log.
 
 ## Before hosting mutually untrusted tenants
 
-OpenGTM's tenant isolation is PostgreSQL RLS plus application-level checks,
+SourceContacts Research's tenant isolation is PostgreSQL RLS plus application-level checks,
 which is a strong boundary for one organisation's workspaces. Before offering
 it to strangers as a service, the [architecture notes](/reference/architecture/)
 list what still has to move: a controlled egress proxy for outbound fetches,
 controlled-live Vault Transit and SSO validation, scheduled restore drills, and
-an external security review. Offering OpenGTM as a
+an external security review. Offering SourceContacts Research as a
 network service also triggers the AGPL source-availability clause; see
 [License](/community/license/).

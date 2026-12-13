@@ -299,7 +299,7 @@ func TestSMTPTestSendsViaFakeServer(t *testing.T) {
 		t.Fatalf("messages %+v", ms)
 	}
 	data := string(ms[0].Data)
-	if !strings.Contains(data, "Subject: =?utf-8?") && !strings.Contains(data, "Subject: OpenGTM") {
+	if !strings.Contains(data, "Subject: =?utf-8?") && !strings.Contains(data, "Subject: SourceContacts") {
 		t.Fatalf("subject missing: %s", data)
 	}
 	if !strings.Contains(data, "Your SMTP configuration is working.") || !strings.Contains(data, "Contract Sender") {
@@ -407,7 +407,7 @@ func TestConfigTenantIsolation(t *testing.T) {
 		t.Fatalf("%d %s", code, body)
 	}
 	_, beta, _ := e.as("bob", "ws-beta", "GET", "/api/outreach/smtp/status", "")
-	want := map[string]any{"configured": false, "host": nil, "email": nil, "from_name": "OpenGTM", "max_per_hour": float64(50)}
+	want := map[string]any{"configured": false, "host": nil, "email": nil, "from_name": "SourceContacts", "max_per_hour": float64(50)}
 	if !reflect.DeepEqual(beta, want) {
 		t.Fatalf("ws-beta saw ws-alpha config: %v", beta)
 	}

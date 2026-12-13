@@ -5454,20 +5454,20 @@
     }
   },
   "externalDocs": {
-    "description": "OpenGTM documentation",
-    "url": "https://opengtm.palash.dev"
+    "description": "SourceContacts Research documentation",
+    "url": "https://github.com/hythevc/opengtm/tree/main/apps/docs"
   },
   "info": {
     "contact": {
-      "name": "OpenGTM",
-      "url": "https://opengtm.palash.dev"
+      "name": "SourceContacts Research",
+      "url": "https://github.com/hythevc/opengtm"
     },
-    "description": "OpenGTM REST API. Every endpoint here is available on self-hosted installs with no plan gating. Authenticate with `Authorization: Bearer <access token>` from `POST /api/auth/login`, or with a scoped MCP / ingest token where the endpoint says so.",
+    "description": "SourceContacts Research REST API. SourceContacts Research is based on OpenGTM, licensed under AGPL-3.0. Every endpoint here is available on self-hosted installs with no plan gating. Authenticate with `Authorization: Bearer <access token>` from `POST /api/auth/login`, or with a scoped MCP / ingest token where the endpoint says so.",
     "license": {
       "name": "AGPL-3.0-only",
-      "url": "https://github.com/debpalash/opengtm/blob/main/LICENSE"
+      "url": "https://github.com/hythevc/opengtm/blob/main/LICENSE"
     },
-    "title": "OpenGTM",
+    "title": "SourceContacts Research",
     "version": "3.0.0"
   },
   "openapi": "3.1.0",

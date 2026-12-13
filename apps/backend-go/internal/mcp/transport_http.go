@@ -66,7 +66,7 @@ type initVersionKey struct{}
 
 // initVersion is the protocolVersion an initialize answer carries: the
 // negotiated one when the Streamable HTTP transport asked for negotiation,
-// otherwise the fixed legacy value (stdio and SSE are byte-for-byte unchanged).
+// otherwise the fixed legacy value that stdio and SSE always answer.
 func initVersion(ctx context.Context, req request) string {
 	if ctx.Value(initVersionKey{}) == nil {
 		return protocolVersion
@@ -507,6 +507,6 @@ func ListenHTTP(ctx context.Context, h http.Handler, host string, port int) erro
 	if !loopbackAddr(host) {
 		kind = "NON-LOOPBACK override"
 	}
-	fmt.Fprintf(os.Stderr, "OpenGTM MCP Streamable HTTP server on http://%s:%d%s (%s, bearer-auth)\n", host, port, StreamableHTTPPath, kind)
+	fmt.Fprintf(os.Stderr, "%s MCP Streamable HTTP server on http://%s:%d%s (%s, bearer-auth)\n", ServerTitle, host, port, StreamableHTTPPath, kind)
 	return serveSSE(ctx, h, ln)
 }

@@ -1,11 +1,11 @@
 {
-  "name": "OpenGTM",
-  "short_name": "OpenGTM",
-  "description": "Open-source, self-hostable GTM agents. Source, enrich, research, push to CRM with your own keys.",
+  "name": "SourceContacts Research documentation",
+  "short_name": "SourceContacts",
+  "description": "Documentation for SourceContacts Research, the SourceContacts research workbench. Based on OpenGTM, licensed under AGPL-3.0.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#12141d",
-  "theme_color": "#6268f2",
+  "background_color": "#ffffff",
+  "theme_color": "#171717",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }

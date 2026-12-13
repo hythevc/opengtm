@@ -52,6 +52,7 @@ import {
 import { ViewState } from "../patterns/workbench"
 import "../../index.css"
 import "./preview.css"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 function Specimen({
   title,
@@ -91,7 +92,7 @@ function Gallery() {
       <div className="ui-gallery">
         <header className="gallery-header">
           <a href="/" className="gallery-brand">
-            OpenGTM
+            {PRODUCT_NAME}
           </a>
           <span>Workbench design system</span>
           <ThemeSelect />

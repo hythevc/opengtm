@@ -53,7 +53,7 @@
               "uniqueness": "none"
             }
           ],
-          "description": "OpenGTM workspace user",
+          "description": "SourceContacts Research workspace user",
           "id": "urn:ietf:params:scim:schemas:core:2.0:User",
           "name": "User",
           "schemas": [
@@ -118,7 +118,7 @@
               "uniqueness": "none"
             }
           ],
-          "description": "OpenGTM workspace group",
+          "description": "SourceContacts Research workspace group",
           "id": "urn:ietf:params:scim:schemas:core:2.0:Group",
           "name": "Group",
           "schemas": [

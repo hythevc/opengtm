@@ -1,6 +1,6 @@
 ---
 title: Quickstart (Docker)
-description: Install OpenGTM locally or on a server with Docker Compose. The installer creates secrets; server steps pin a GHCR image and add TLS.
+description: Install SourceContacts Research locally or on a server with Docker Compose. The installer creates secrets; server steps record the installed commit and add TLS.
 sidebar:
   order: 2
 ---
@@ -20,16 +20,16 @@ You can explore the zero-key demo before adding any provider keys.
 macOS or Linux:
 
 ```bash
-git clone https://github.com/debpalash/OpenGTM.git
-cd OpenGTM
+git clone https://github.com/hythevc/opengtm.git
+cd opengtm
 ./scripts/install.sh
 ```
 
 Windows PowerShell with Docker Desktop:
 
 ```powershell
-git clone https://github.com/debpalash/OpenGTM.git
-Set-Location OpenGTM
+git clone https://github.com/hythevc/opengtm.git
+Set-Location opengtm
 .\scripts\install.ps1
 ```
 
@@ -41,12 +41,16 @@ exists. The installer leaves an existing `.env` untouched.
 
 ## Server
 
-Use a pinned release and serve it behind a TLS reverse proxy. On Linux, point
+Install a commit you have recorded and serve it behind a TLS reverse proxy.
+This repository has no release tags of its own yet. Its `v4.1.0` tag is the
+unmodified upstream OpenGTM release, so clone the default branch and record the
+commit; check out that commit to reinstall the same version. On Linux, point
 your domain at the host first, then:
 
 ```bash
-git clone --depth 1 --branch v4.1.0 https://github.com/debpalash/OpenGTM.git
-cd OpenGTM
+git clone https://github.com/hythevc/opengtm.git
+cd opengtm
+git rev-parse HEAD               # record this commit for rollback
 ./scripts/install.sh --no-start
 DOMAIN=gtm.example.com                 # replace with your domain
 cat >> .env <<EOF
@@ -68,7 +72,7 @@ gtm.example.com {
 Replace the sample domain in both places. The generated secrets satisfy
 production startup checks; the HTTP service listens on loopback so only your
 TLS proxy is exposed. Keep `.env` and the Docker volumes on upgrades.
-For a newer release, fetch and check out its tag, then run
+To upgrade, fetch and check out the newer commit you have tested, then run
 `docker compose up -d --build` (the `migrate` service applies schema changes first). Back up both storage planes and complete the
 [production checklist](/self-hosting/production/) before inviting a team.
 

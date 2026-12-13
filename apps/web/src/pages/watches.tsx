@@ -641,7 +641,7 @@ function WatchBuilder({
                       setWebhookUrl(e.target.value)
                       setWebhookErr(null)
                     }}
-                    placeholder="https://example.com/hooks/opengtm"
+                    placeholder="https://example.com/hooks/sourcecontacts"
                     className="h-9 text-xs"
                   />
                   {!webhookUrlValid && webhookUrl.trim() !== "" && (

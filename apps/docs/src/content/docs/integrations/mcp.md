@@ -1,6 +1,6 @@
 ---
 title: MCP server
-description: Expose OpenGTM to Claude Desktop, Claude Code or any MCP client with scoped, auditable tokens.
+description: Expose SourceContacts Research to Claude Desktop, Claude Code or any MCP client with scoped, auditable tokens.
 sidebar:
   order: 1
 ---
@@ -31,13 +31,15 @@ Capabilities:
 |---|---|---|
 | `leads:read` | the original read tools (`find_leads`, `get_lead_detail`, `get_pipeline_stats`, `enrich_company`, `verify_email`, `get_hiring_signals`, `score_lead`) | any member |
 | `records:read` | `get_company`, `search_companies`, `list_workbooks`, `get_run_status`, `estimate_run_cost` | any member |
-| `leads:write` | `create_lead`, `update_lead` | editor |
-| `sequences:enroll` | `enroll_leads` | editor |
-| `workbooks:write` | `create_workbook` | editor |
+| `leads:write` | `create_lead`, `update_lead` | admin, member or editor |
+| `sequences:enroll` | `enroll_leads` | admin, member or editor |
+| `workbooks:write` | `create_workbook` | admin, member or editor |
 | `automations:write` | `create_automation` | admin |
 | `outreach:send` | `send_email` | admin |
 | `leads:delete` | `delete_lead` | admin |
 | `workbooks:delete` | `delete_workbook` | admin |
+
+The workspace owner passes every role check.
 
 ## Configure a client
 
@@ -46,7 +48,7 @@ extension), Cursor, Windsurf, or any stdio MCP client can run the Go MCP server 
 container:
 
 The same configuration is available as a copyable repository example at
-[`docs/examples/mcp-config.json`](https://github.com/debpalash/OpenGTM/blob/main/docs/examples/mcp-config.json).
+[`docs/examples/mcp-config.json`](https://github.com/hythevc/opengtm/blob/main/docs/examples/mcp-config.json).
 
 ```json
 {
@@ -54,7 +56,7 @@ The same configuration is available as a copyable repository example at
     "opengtm": {
       "command": "docker",
       "args": [
-        "compose", "-f", "/absolute/path/to/OpenGTM/docker-compose.yml",
+        "compose", "-f", "/absolute/path/to/opengtm/docker-compose.yml",
         "--profile", "mcp", "run", "--rm", "-T", "--no-deps", "-e", "OPENGTM_MCP_TOKEN",
         "mcp", "stdio"
       ],
@@ -186,7 +188,7 @@ expand it, paste the token literally and keep the file out of version control.
 ```json
 {
   "inputs": [
-    { "type": "promptString", "id": "opengtm-token", "description": "OpenGTM MCP token", "password": true }
+    { "type": "promptString", "id": "opengtm-token", "description": "SourceContacts Research MCP token", "password": true }
   ],
   "servers": {
     "opengtm": {
@@ -265,7 +267,7 @@ Read tools (`leads:read` for the first group, `records:read` where marked):
 | `get_run_status` (`records:read`) | `workbook_id`: status, total and completed rows, progress and last run time |
 | `estimate_run_cost` (`records:read`) | `workbook_id`, optional `view_id`, `search`: worst and best case provider spend from the price catalog (same figure as the run-estimate API; not an invoice or a spend ceiling) |
 
-`get_run_status` reports the workbook's stored run counters; OpenGTM has no separate run
+`get_run_status` reports the workbook's stored run counters; SourceContacts Research has no separate run
 record to look up by id.
 
 Write tools appear in `tools/list` only when `MCP_WRITE_ENABLED=1` **and** the

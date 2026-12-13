@@ -153,6 +153,7 @@ func TestSSEFixturesReplay(t *testing.T) {
 				t.Fatalf("body %q: %v", w.Body.String(), err)
 			}
 			markToolError(want)
+			brandInit(want)
 			if !reflect.DeepEqual(got, want) {
 				t.Fatalf("body\n got %s\nwant %s", w.Body.String(), fx.Response.Body)
 			}

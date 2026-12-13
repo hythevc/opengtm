@@ -7,6 +7,7 @@ import "./connections.css"
 import { ServerInstaller } from "./server-install"
 import { LauncherBrand, LauncherCommunity } from "./launcher-brand"
 import { GlassSurface } from "./glass-surface"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 export function ConnectionPicker() {
   const [address, setAddress] = useState("")
@@ -43,7 +44,7 @@ export function ConnectionPicker() {
       {engine?.localEngine && <button disabled={!!busy} className="gtm-connect-row" onClick={() => void open("", true)}>
         <Laptop /><span><strong>This computer</strong></span><ArrowRight /></button>}
       {cloud && <button disabled={!!busy} className="gtm-connect-row" onClick={() => void open(cloud)}>
-        <Globe /><span><strong>OpenGTM Cloud</strong><small>{cloud}</small></span><ArrowRight /></button>}
+        <Globe /><span><strong>{PRODUCT_NAME} hosted server</strong><small>{cloud}</small></span><ArrowRight /></button>}
       {engine?.installServer && <button disabled={!!busy} className="gtm-connect-row" onClick={() => setInstalling(true)}>
         <Server /><span>Install on a server via SSH</span><ArrowRight /></button>}
       {mobileSession() && <button type="button" disabled={!!busy} className="gtm-connect-row" onClick={() => openPairing()}>

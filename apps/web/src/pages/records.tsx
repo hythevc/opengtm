@@ -254,7 +254,7 @@ export default function RecordsPage({ kind }: { kind: RecordKind }) {
       if (!res.ok) throw new Error("Could not export records")
       downloadData(
         await res.text(),
-        `opengtm-${kind}.csv`,
+        `sourcecontacts-${kind}.csv`,
         "text/csv;charset=utf-8"
       )
     } catch (e) {
@@ -268,7 +268,7 @@ export default function RecordsPage({ kind }: { kind: RecordKind }) {
     try {
       const res = await fetch("/api/record-snapshots")
       if (!res.ok) throw new Error("Could not export backup")
-      downloadData(await res.text(), "opengtm-records.json")
+      downloadData(await res.text(), "sourcecontacts-records.json")
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Backup failed")
     } finally {

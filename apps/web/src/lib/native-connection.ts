@@ -1,4 +1,5 @@
 import { ACTIVE_CONNECTION as ACTIVE, mobileSession } from "./mobile-session"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 export const nativeClient = import.meta.env.VITE_OPENGTM_NATIVE === "true"
 const MANAGED = "opengtm.managed-engine"
@@ -84,7 +85,7 @@ export async function connectTo(input: string, managed = false) {
   })
   if (!response.ok) throw new Error(`Server returned HTTP ${response.status}.`)
   const status = await response.json()
-  if (typeof status.setup_required !== "boolean") throw new Error("This server did not return an OpenGTM setup status.")
+  if (typeof status.setup_required !== "boolean") throw new Error(`This server did not return a ${PRODUCT_NAME} setup status.`)
   localStorage.setItem(SAVED, JSON.stringify([origin, ...savedServers().filter(v => v !== origin)].slice(0, 20)))
   if (window.openGTMDesktop) localStorage.setItem("opengtm.last-connection", JSON.stringify({ origin, managed }))
   // A phone reopens this server after the OS ends the app (see reopenConnection).

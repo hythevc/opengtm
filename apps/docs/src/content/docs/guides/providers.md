@@ -193,4 +193,4 @@ person lookup (`companyenrich_person`), workforce (`companyenrich_workforce`), c
 people search (`companyenrich_people`), semantic company search (`companyenrich_search`)
 and lookalikes (`companyenrich_similar`). Search actions fetch one page of at most ten
 results, preserve the full response as JSON text, and do not discover email addresses.
-No default waterfall is changed. See the [setup, fields, costs and scope guide](https://github.com/debpalash/OpenGTM/blob/main/docs/providers/companyenrich.md).
+No default waterfall is changed. See the [setup, fields, costs and scope guide](https://github.com/hythevc/opengtm/blob/main/docs/providers/companyenrich.md).

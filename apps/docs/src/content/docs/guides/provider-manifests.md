@@ -130,7 +130,7 @@ The response body is read up to 1 MiB and must be JSON.
 
 | Field | Meaning |
 |---|---|
-| `mappings` | Required, not empty. Map of OpenGTM field name to a path in the response. |
+| `mappings` | Required, not empty. Map of SourceContacts Research field name to a path in the response. |
 | `error_path` | Optional path. If it holds a truthy value (non-empty string, `true`, non-zero), the call is a failure even though the HTTP status was 2xx. |
 | `error_message_path` | Optional path of the text to report. Cut to 120 characters. |
 | `value_maps` | Optional. Translates the value of a mapped field. See below. |
@@ -161,7 +161,7 @@ response:
 
 #### `value_maps`
 
-Use it when the vendor's words differ from the words OpenGTM uses for the
+Use it when the vendor's words differ from the words SourceContacts Research uses for the
 field. The key is a field name from `mappings`.
 
 ```yaml

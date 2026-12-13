@@ -172,7 +172,8 @@ func (s *Server) Handle(ctx context.Context, c Ctx, raw []byte) (resp []byte, re
 		return resultBytes(id, pyjson.NewObj(
 			"protocolVersion", initVersion(ctx, req),
 			"capabilities", pyjson.NewObj("tools", pyjson.NewObj("listChanged", false)),
-			"serverInfo", pyjson.NewObj("name", serverName, "version", serverVersion),
+			"serverInfo", pyjson.NewObj("name", serverName, "title", ServerTitle, "version", serverVersion),
+			"instructions", ServerInstructions,
 		)), true
 	case strings.HasPrefix(req.Method, "notifications/"):
 		return nil, false

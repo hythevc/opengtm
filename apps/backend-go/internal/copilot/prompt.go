@@ -12,7 +12,7 @@ import (
 )
 
 // prompt.tmpl is services/copilot/prompt.py's f-string with its three holes ({{ICP}}, {{STATS}}, {{OPENUI}}),
-// extracted from the recorded prompt (testdata/native_prompt.json pins the bytes).
+// with the first line naming SourceContacts Research (testdata/native_prompt.json pins the bytes).
 //
 //go:embed prompt.tmpl
 var promptTemplate string
@@ -23,12 +23,11 @@ var promptTemplate string
 //go:embed openui_system_prompt.txt
 var openUISpec string
 
-// icpText is the ICP block rendered from services/leadgen/config.py ICP (a constant).
-const icpText = "**Value Proposition:** Yupcha Superadmin Console — Unified multi-database CRM for candidate tracking, attendance, client management, and automated reporting\n" +
-	"**Target Industries:** HR Services, IT Staffing, Recruitment, Workforce Solutions, Payroll, Recruitment Process Outsourcing, Contract Staffing, Executive Search\n" +
-	"**Target Cities:** Bangalore, Mumbai, Delhi, Hyderabad, Pune, Chennai, Noida, Gurgaon\n" +
-	"**Preferred Size:** 10+ employees\n" +
-	"**Preferred Specializations:** IT Staffing, Workforce Management, Recruitment Process Outsourcing, HR SaaS, Staffing & Payroll"
+// icpText is the SourceContacts ICP block (a constant).
+const icpText = "**Value Proposition:** SourceContacts researches named buyer contacts at the accounts a client chooses and delivers them as a CSV pack with job title, LinkedIn profile, work email and email status. A person checks every pack before delivery.\n" +
+	"**Target Customers:** B2B sales teams that know which accounts they want to reach but have no one to research them; outbound and lead generation agencies that resell the contacts under their own brand\n" +
+	"**Not Offered:** raw contact lists, consumer data, lists for bulk unsolicited email, sending email to the contacts in a pack\n" +
+	"**Based In:** United Kingdom"
 
 // PromptStats is the part of get_stats() the prompt reads. Nil means no store (Python's store=None).
 type PromptStats struct {

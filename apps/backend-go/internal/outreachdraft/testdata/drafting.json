@@ -4470,7 +4470,7 @@
     "generic_inbox": false,
     "is_role_address": false,
     "subject": "Partnership idea for Acme",
-    "body_text": "Hi Ann,\n\nI came across your work in Head of Partnerships at Acme while researching partnership teams.\n\nI would like to compare notes on whether OpenGTM's evidence-backed account research and workflow automation could support your team.\n\nWould you be open to a brief conversation next week?\n\nBest,",
+    "body_text": "Hi Ann,\n\nI came across your work in Head of Partnerships at Acme while researching partnership teams.\n\nI would like to compare notes on whether researched buyer contacts from SourceContacts, each checked by a person, could support your team.\n\nWould you be open to a brief conversation next week?\n\nBest,",
     "sentence_evidence": [
      {
       "sentence_id": "subject",
@@ -4578,7 +4578,7 @@
      },
      {
       "sentence_id": "s3",
-      "text": "I would like to compare notes on whether OpenGTM's evidence-backed account research and workflow automation could support your team.",
+      "text": "I would like to compare notes on whether researched buyer contacts from SourceContacts, each checked by a person, could support your team.",
       "personalized": false,
       "claim_ids": [],
       "evidence": []
@@ -4847,7 +4847,7 @@
     "generic_inbox": false,
     "is_role_address": false,
     "subject": "Partnership idea for Acme",
-    "body_text": "Hi Ann,\n\nI came across your work in Head of Partnerships at Acme while researching partnership teams.\n\nI would like to compare notes on whether OpenGTM's evidence-backed account research and workflow automation could support your team.\n\nWould you be open to a brief conversation next week?\n\nBest,",
+    "body_text": "Hi Ann,\n\nI came across your work in Head of Partnerships at Acme while researching partnership teams.\n\nI would like to compare notes on whether researched buyer contacts from SourceContacts, each checked by a person, could support your team.\n\nWould you be open to a brief conversation next week?\n\nBest,",
     "sentence_evidence": [
      {
       "sentence_id": "subject",
@@ -4955,7 +4955,7 @@
      },
      {
       "sentence_id": "s3",
-      "text": "I would like to compare notes on whether OpenGTM's evidence-backed account research and workflow automation could support your team.",
+      "text": "I would like to compare notes on whether researched buyer contacts from SourceContacts, each checked by a person, could support your team.",
       "personalized": false,
       "claim_ids": [],
       "evidence": []
@@ -5375,7 +5375,7 @@
     "generic_inbox": false,
     "is_role_address": false,
     "subject": "Partnership idea for Acme",
-    "body_text": "Hi Bob,\n\nI came across your work in Partnerships Manager at Acme while researching partnership teams.\n\nI would like to compare notes on whether OpenGTM's evidence-backed account research and workflow automation could support your team.\n\nWould you be open to a brief conversation next week?\n\nBest,",
+    "body_text": "Hi Bob,\n\nI came across your work in Partnerships Manager at Acme while researching partnership teams.\n\nI would like to compare notes on whether researched buyer contacts from SourceContacts, each checked by a person, could support your team.\n\nWould you be open to a brief conversation next week?\n\nBest,",
     "sentence_evidence": [
      {
       "sentence_id": "subject",
@@ -5483,7 +5483,7 @@
      },
      {
       "sentence_id": "s3",
-      "text": "I would like to compare notes on whether OpenGTM's evidence-backed account research and workflow automation could support your team.",
+      "text": "I would like to compare notes on whether researched buyer contacts from SourceContacts, each checked by a person, could support your team.",
       "personalized": false,
       "claim_ids": [],
       "evidence": []
@@ -5944,7 +5944,7 @@
     "generic_inbox": false,
     "is_role_address": false,
     "subject": "Partnership idea for PersonCo",
-    "body_text": "Hi Ann,\n\nI came across your work in Head of Partnerships at PersonCo while researching partnership teams.\n\nI would like to compare notes on whether OpenGTM's evidence-backed account research and workflow automation could support your team.\n\nWould you be open to a brief conversation next week?\n\nBest,",
+    "body_text": "Hi Ann,\n\nI came across your work in Head of Partnerships at PersonCo while researching partnership teams.\n\nI would like to compare notes on whether researched buyer contacts from SourceContacts, each checked by a person, could support your team.\n\nWould you be open to a brief conversation next week?\n\nBest,",
     "sentence_evidence": [
      {
       "sentence_id": "subject",
@@ -6052,7 +6052,7 @@
      },
      {
       "sentence_id": "s3",
-      "text": "I would like to compare notes on whether OpenGTM's evidence-backed account research and workflow automation could support your team.",
+      "text": "I would like to compare notes on whether researched buyer contacts from SourceContacts, each checked by a person, could support your team.",
       "personalized": false,
       "claim_ids": [],
       "evidence": []

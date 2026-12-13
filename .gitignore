@@ -57,6 +57,8 @@ reference/research-summaries/
 .env
 .env.local
 .env.production
+# a local MCP client configuration can hold tokens; .mcp.json.example is the template
+.mcp.json
 .opengtm-initial-credentials
 
 # ── IDE ─────────────────────────────────────

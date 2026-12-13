@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { TierIcon } from "@/components/semantic-icons"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 interface Props {
   filters: Filters | null
@@ -56,7 +57,7 @@ export function CommandBar(props: Props) {
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-primary live-dot" />
-            <span className="text-sm font-semibold tracking-tight">OpenGTM</span>
+            <span className="text-sm font-semibold tracking-tight">{PRODUCT_NAME}</span>
             <Badge variant="outline" className="text-xs h-4 px-1.5 border-border text-muted-foreground font-medium">
               Pipeline
             </Badge>

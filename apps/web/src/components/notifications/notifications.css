@@ -1,19 +1,11 @@
 .gtm-attention {
-  --attention-critical: #ad3334;
-  --attention-critical-wash: rgb(173 51 52 / 0.09);
-  --attention-urgent: #926016;
-  --attention-urgent-wash: rgb(166 106 19 / 0.1);
+  --attention-critical: var(--gtm-danger);
+  --attention-critical-wash: color-mix(in srgb, var(--gtm-danger) 10%, transparent);
+  --attention-urgent: var(--gtm-warning);
+  --attention-urgent-wash: color-mix(in srgb, var(--gtm-warning) 10%, transparent);
   width: min(100%, 880px);
   margin-inline: auto;
   padding: clamp(20px, 4vw, 48px) clamp(16px, 3vw, 40px) 64px;
-}
-
-.dark .gtm-attention,
-.dark .gtm-notification-row {
-  --attention-critical: #ff8888;
-  --attention-critical-wash: rgb(255 113 113 / 0.13);
-  --attention-urgent: #f4bf6d;
-  --attention-urgent-wash: rgb(244 191 109 / 0.12);
 }
 
 .gtm-attention__header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
@@ -34,10 +26,10 @@
 
 .gtm-attention__list { display: grid; gap: 8px; }
 .gtm-notification-row {
-  --attention-critical: #ad3334;
-  --attention-critical-wash: rgb(173 51 52 / 0.09);
-  --attention-urgent: #926016;
-  --attention-urgent-wash: rgb(166 106 19 / 0.1);
+  --attention-critical: var(--gtm-danger);
+  --attention-critical-wash: color-mix(in srgb, var(--gtm-danger) 10%, transparent);
+  --attention-urgent: var(--gtm-warning);
+  --attention-urgent-wash: color-mix(in srgb, var(--gtm-warning) 10%, transparent);
   display: flex;
   align-items: flex-start;
   gap: 14px;

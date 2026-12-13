@@ -53,11 +53,11 @@ func scimAttr(name, typ string, over jsonObj) jsonObj {
 
 func scimSchemaResources() []jsonObj {
 	return []jsonObj{
-		{"schemas": []string{scimSchemaSchema}, "id": scimUserSchema, "name": "User", "description": "OpenGTM workspace user", "attributes": []jsonObj{
+		{"schemas": []string{scimSchemaSchema}, "id": scimUserSchema, "name": "User", "description": "SourceContacts Research workspace user", "attributes": []jsonObj{
 			scimAttr("userName", "string", jsonObj{"required": true, "uniqueness": "server"}),
 			scimAttr("displayName", "string", nil), scimAttr("externalId", "string", nil), scimAttr("active", "boolean", nil),
 		}},
-		{"schemas": []string{scimSchemaSchema}, "id": scimGroupSchema, "name": "Group", "description": "OpenGTM workspace group", "attributes": []jsonObj{
+		{"schemas": []string{scimSchemaSchema}, "id": scimGroupSchema, "name": "Group", "description": "SourceContacts Research workspace group", "attributes": []jsonObj{
 			scimAttr("displayName", "string", jsonObj{"required": true, "uniqueness": "server"}),
 			scimAttr("externalId", "string", nil),
 			scimAttr("members", "complex", jsonObj{"multiValued": true, "subAttributes": []jsonObj{

@@ -100,7 +100,7 @@ func (h smtpRoutes) status(w http.ResponseWriter, r *http.Request) {
 	}
 	cfg := outreachcfg.LoadSMTP(r.Context(), res, ws)
 	if cfg.Port == 0 { // a failed lookup yields the zero config; Python's SMTPConfig() defaults apply
-		cfg.FromName, cfg.MaxPerHour = "OpenGTM", 50
+		cfg.FromName, cfg.MaxPerHour = "SourceContacts", 50
 	}
 	st := smtpStatus{Configured: cfg.Configured(), Host: nilIfEmpty(cfg.Host), Email: nilIfEmpty(cfg.Email),
 		FromName: cfg.FromName, MaxPerHour: cfg.MaxPerHour}
@@ -313,7 +313,7 @@ func (h smtpRoutes) test(w http.ResponseWriter, r *http.Request) {
 	}
 	pw := cfg.Password.Reveal()
 	msg, _ := smtpmail.Compose(smtpmail.Message{FromEmail: cfg.Email, FromName: cfg.FromName, To: strings.TrimSpace(to),
-		Subject: "OpenGTM — SMTP Test", HTML: "<p>Your SMTP configuration is working.</p>"})
+		Subject: "SourceContacts — SMTP Test", HTML: "<p>Your SMTP configuration is working.</p>"})
 	ctx, cancel := context.WithTimeout(r.Context(), smtpTestTimeout)
 	defer cancel()
 	_, err := mailer.Send(ctx, outreachsend.MailConfig{Host: cfg.Host, Port: cfg.Port, Email: cfg.Email, Password: pw, UseTLS: cfg.UseTLS},

@@ -2,6 +2,7 @@ import { useEffect } from "react"
 import { useRouteError } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { isStaleBuildError, reloadForNewBuild } from "@/lib/stale-build"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 // Shown when a page throws while rendering, in place of the router's default
 // developer screen. The message is kept so a bug report can quote it.
@@ -13,7 +14,7 @@ export function RouteError() {
   useEffect(() => { if (stale) reloadForNewBuild() }, [stale])
   return (
     <main className="mx-auto flex min-h-svh max-w-lg flex-col items-start justify-center gap-4 p-6">
-      <h1 className="text-xl font-semibold">{stale ? "OpenGTM was updated" : "This page could not be displayed"}</h1>
+      <h1 className="text-xl font-semibold">{stale ? `${PRODUCT_NAME} was updated` : "This page could not be displayed"}</h1>
       <p className="text-sm text-muted-foreground">
         {stale
           ? "This tab is from before the update. Reload to get the new version. Your data is not affected."

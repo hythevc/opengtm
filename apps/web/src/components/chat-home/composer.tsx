@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom"
 import { ArrowUp, CornerDownLeft, Slash, Square } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { matchCommands, placeholderRange, type ChatAction, type SlashCommand } from "./commands"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 export interface ComposerHandle { focus: () => void; apply: (action: ChatAction) => void }
 
@@ -127,7 +128,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
           onKeyDownCapture={onKeyDownCapture}
           disabled={isLoading}
           placeholder={hero ? "Message the assistant…" : "Reply…"}
-          aria-label="Message OpenGTM"
+          aria-label={`Message ${PRODUCT_NAME}`}
           aria-controls={menuOpen ? "gtm-slash-menu" : undefined}
           aria-activedescendant={menuOpen ? `gtm-slash-${matches[active]?.name}` : undefined}
           className={cn("w-full resize-none bg-transparent px-5 text-[15px] leading-6 text-foreground outline-none placeholder:text-muted-foreground/70",

@@ -32,6 +32,8 @@ import { Gate } from "@/components/gate"
 import { useLeaveConfirmation } from "@/features/navigation/leave-guard-provider"
 import { ProviderSettingsPanel } from "@/features/settings/provider-settings"
 import { PushSettings, usePushState } from "@/features/settings/push-settings"
+import { About } from "@/features/settings/about"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 const SECTION_LABELS = {
   providers: "AI Providers",
@@ -42,7 +44,8 @@ const SECTION_LABELS = {
   integrations: "Integrations",
   governance: "Governance",
   devices: "Devices",
-  notifications: "Notifications"
+  notifications: "Notifications",
+  about: "About"
 }
 const SECTIONS = Object.keys(SECTION_LABELS)
 
@@ -124,6 +127,10 @@ export default function SettingsPage() {
         <TabsContent value="governance" className="mt-4 space-y-3">
           <GovernanceAuditTab />
         </TabsContent>
+
+        <TabsContent value="about" className="mt-4 space-y-3">
+          <About />
+        </TabsContent>
       </Tabs>
     </div>
   )
@@ -178,7 +185,7 @@ function GovernanceAuditTab() {
     const response = await fetch("/api/governance/audit-events/export.csv")
     if (!response.ok) { toast.error(`Could not export audit log (${response.status})`); return }
     const url = URL.createObjectURL(await response.blob())
-    const anchor = document.createElement("a"); anchor.href = url; anchor.download = "opengtm-audit-events.csv"; anchor.click(); URL.revokeObjectURL(url)
+    const anchor = document.createElement("a"); anchor.href = url; anchor.download = "sourcecontacts-audit-events.csv"; anchor.click(); URL.revokeObjectURL(url)
   }
   return <>
     <RetentionPolicyCard />
@@ -280,7 +287,7 @@ function WorkspaceAccessCard() {
     finally { setSaving("") }
   }
   if (!data) return <Skeleton className="h-64 w-full" />
-  return <Card><CardHeader><CardTitle className="flex items-center gap-2 text-sm"><ShieldCheck className="size-4" /> Workspace members and capability policy</CardTitle><CardDescription>Provision existing OpenGTM users, manage their role, and override its capability baseline. Owners always retain full access.</CardDescription><div className="flex flex-col gap-2 pt-3 sm:flex-row"><Input aria-label="Username to add" placeholder="Existing username" value={username} onChange={event => setUsername(event.target.value)} onKeyDown={event => { if (event.key === "Enter") addMember() }} /><NativeSelect aria-label="New member role" value={newRole} onChange={event => setNewRole(event.target.value)} className="shrink-0" selectClassName="sm:h-8"><option value="viewer">Viewer</option><option value="member">Member</option><option value="editor">Editor</option><option value="admin">Admin</option></NativeSelect><Button size="sm" onClick={addMember} disabled={!username.trim() || saving === "add"}>{saving === "add" ? <Loader2 className="size-3 animate-spin" /> : <UserPlus className="size-3" />} Add member</Button></div></CardHeader><CardContent className="overflow-x-auto p-0"><table className="w-full min-w-[980px] text-left text-xs"><thead className="border-y bg-muted/30"><tr><th className="p-3">Member</th>{data.permissions.map(permission => <th key={permission.key} className="p-3"><span className="block">{permission.label}</span><span className="font-normal text-xs text-muted-foreground">{permission.default_roles.join(", ")}</span></th>)}</tr></thead><tbody>{data.members.map(member => <tr key={member.user_id} className="border-b"><td className="p-3"><span className="block font-medium">{member.username}</span><div className="mt-1 flex items-center gap-1">{member.role === "owner" ? <Badge variant="outline" className="text-xs">owner</Badge> : <><NativeSelect size="sm" aria-label={`Role for ${member.username}`} value={member.role} disabled={saving === `role:${member.user_id}`} onChange={event => changeRole(member, event.target.value)}><option value="viewer">Viewer</option><option value="member">Member</option><option value="editor">Editor</option><option value="admin">Admin</option></NativeSelect><Button aria-label={`Remove ${member.username}`} title={`Remove ${member.username}`} size="icon" variant="ghost" className="size-7 text-destructive" disabled={saving === `remove:${member.user_id}`} onClick={() => removeMember(member)}><Trash2 className="size-3" /></Button></>}</div></td>{data.permissions.map(permission => { const value = member.overrides[permission.key] || "default"; const key = `${member.user_id}:${permission.key}`; return <td key={permission.key} className="p-2"><NativeSelect size="sm" className="w-full" aria-label={`${permission.label} for ${member.username}`} title={permission.description} value={value} disabled={member.role === "owner" || saving === key} onChange={event => update(member, permission, event.target.value)} selectClassName={value === "deny" ? "text-destructive" : value === "allow" ? "text-[var(--t-color-green11)]" : ""}><option value="default">Role default</option><option value="allow">Allow</option><option value="deny">Deny</option></NativeSelect></td>})}</tr>)}</tbody></table></CardContent></Card>
+  return <Card><CardHeader><CardTitle className="flex items-center gap-2 text-sm"><ShieldCheck className="size-4" /> Workspace members and capability policy</CardTitle><CardDescription>Provision existing {PRODUCT_NAME} users, manage their role, and override its capability baseline. Owners always retain full access.</CardDescription><div className="flex flex-col gap-2 pt-3 sm:flex-row"><Input aria-label="Username to add" placeholder="Existing username" value={username} onChange={event => setUsername(event.target.value)} onKeyDown={event => { if (event.key === "Enter") addMember() }} /><NativeSelect aria-label="New member role" value={newRole} onChange={event => setNewRole(event.target.value)} className="shrink-0" selectClassName="sm:h-8"><option value="viewer">Viewer</option><option value="member">Member</option><option value="editor">Editor</option><option value="admin">Admin</option></NativeSelect><Button size="sm" onClick={addMember} disabled={!username.trim() || saving === "add"}>{saving === "add" ? <Loader2 className="size-3 animate-spin" /> : <UserPlus className="size-3" />} Add member</Button></div></CardHeader><CardContent className="overflow-x-auto p-0"><table className="w-full min-w-[980px] text-left text-xs"><thead className="border-y bg-muted/30"><tr><th className="p-3">Member</th>{data.permissions.map(permission => <th key={permission.key} className="p-3"><span className="block">{permission.label}</span><span className="font-normal text-xs text-muted-foreground">{permission.default_roles.join(", ")}</span></th>)}</tr></thead><tbody>{data.members.map(member => <tr key={member.user_id} className="border-b"><td className="p-3"><span className="block font-medium">{member.username}</span><div className="mt-1 flex items-center gap-1">{member.role === "owner" ? <Badge variant="outline" className="text-xs">owner</Badge> : <><NativeSelect size="sm" aria-label={`Role for ${member.username}`} value={member.role} disabled={saving === `role:${member.user_id}`} onChange={event => changeRole(member, event.target.value)}><option value="viewer">Viewer</option><option value="member">Member</option><option value="editor">Editor</option><option value="admin">Admin</option></NativeSelect><Button aria-label={`Remove ${member.username}`} title={`Remove ${member.username}`} size="icon" variant="ghost" className="size-7 text-destructive" disabled={saving === `remove:${member.user_id}`} onClick={() => removeMember(member)}><Trash2 className="size-3" /></Button></>}</div></td>{data.permissions.map(permission => { const value = member.overrides[permission.key] || "default"; const key = `${member.user_id}:${permission.key}`; return <td key={permission.key} className="p-2"><NativeSelect size="sm" className="w-full" aria-label={`${permission.label} for ${member.username}`} title={permission.description} value={value} disabled={member.role === "owner" || saving === key} onChange={event => update(member, permission, event.target.value)} selectClassName={value === "deny" ? "text-destructive" : value === "allow" ? "text-[var(--t-color-green11)]" : ""}><option value="default">Role default</option><option value="allow">Allow</option><option value="deny">Deny</option></NativeSelect></td>})}</tr>)}</tbody></table></CardContent></Card>
 }
 
 function RetentionPolicyCard() {
@@ -670,7 +677,7 @@ function SMTPConfigTab() {
   const [port, setPort] = useState("587")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const [fromName, setFromName] = useState("OpenGTM")
+  const [fromName, setFromName] = useState(PRODUCT_NAME)
   const [footer, setFooter] = useState("")
   const [maxPerHour, setMaxPerHour] = useState("50")
   const [testEmail, setTestEmail] = useState("")
@@ -758,7 +765,7 @@ function SMTPConfigTab() {
         <div className="space-y-1.5">
           <Label htmlFor="smtp-name" className="text-xs">Sender name</Label>
           <Input id="smtp-name"
-            placeholder="OpenGTM"
+            placeholder={PRODUCT_NAME}
             value={fromName}
             onChange={(e) => setFromName(e.target.value)}
             className="text-xs"

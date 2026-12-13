@@ -5,6 +5,7 @@ import { copyText } from "@/lib/insecure-context"
 import { connection, managedLocal } from "@/lib/native-connection"
 import { toast } from "@/lib/notify"
 import { agentConfig, mcpEndpoint, toolsCommand } from "./agent-config.mjs"
+import { PRODUCT_NAME } from "@/lib/brand"
 
 const clients = {
   claude: { name: "Claude Code", location: "Merge this entry into your project’s .mcp.json." },
@@ -34,7 +35,7 @@ export function AgentClientSetup() {
   return <details className="rounded-md border p-3 text-sm">
     <summary className="cursor-pointer font-medium">Connect a client</summary>
     <div className="mt-3 grid gap-3">
-      {managedLocal ? <p>Uses the running OpenGTM engine on this Windows computer.</p> : <>
+      {managedLocal ? <p>Uses the running {PRODUCT_NAME} engine on this Windows computer.</p> : <>
         <label className="grid gap-1">MCP endpoint
           <Input type="url" value={endpoint} onChange={e => { setEndpoint(e.target.value); setCopyFailed(false) }} spellCheck={false} />
         </label>
@@ -48,7 +49,7 @@ export function AgentClientSetup() {
         </select>
       </div>
       <p>Set <code>OPENGTM_MCP_TOKEN</code> in the environment that starts {client === "terminal" ? "your terminal command" : clients[client].name}.
-        {!window.openGTMDesktop?.agentCliPath && <> Put the OpenGTM CLI on that machine’s PATH.</>}</p>
+        {!window.openGTMDesktop?.agentCliPath && <> Put the {PRODUCT_NAME} CLI (<code>opengtm</code>) on that machine’s PATH.</>}</p>
       {snippet && <>
         <p>{clients[client].location}</p>
         <pre tabIndex={0} aria-label="Client setup" className="max-w-full overflow-x-auto rounded-md bg-muted p-3 text-xs">{snippet}</pre>

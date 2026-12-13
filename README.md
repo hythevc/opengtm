@@ -1,3 +1,19 @@
+> [!NOTE]
+> **This repository is SourceContacts Research, a modified version of OpenGTM.**
+> SourceContacts uses it as its research workbench: to source companies and
+> people, fill missing fields and keep cited research. It is based on
+> [OpenGTM](https://github.com/debpalash/OpenGTM), licensed under
+> [AGPL-3.0](LICENSE), and this modified version is distributed under the same
+> licence. Source code: [github.com/hythevc/opengtm](https://github.com/hythevc/opengtm).
+>
+> Modified from OpenGTM 4.1.0 (upstream commit `a517e42`). The modifications
+> began on 12 December 2026.
+>
+> The rest of this README is the upstream OpenGTM README. The desktop and mobile
+> downloads, the hosted docs, the releases and the issues it links to belong to
+> the upstream project and use the OpenGTM name. The install commands below
+> clone this repository.
+
 <p align="center"><img src="apps/web/public/opengtm-mark-v8.svg" alt="OpenGTM mark" width="64" /></p>
 <h1 align="center">OpenGTM</h1>
 <p align="center">An open-source GTM workspace for teams and their agents:<br />a desktop app, a phone app, and a backend you host.</p>
@@ -160,16 +176,16 @@ No provider key is required to try the demo.
 macOS or Linux:
 
 ```bash
-git clone https://github.com/debpalash/OpenGTM.git
-cd OpenGTM
+git clone https://github.com/hythevc/opengtm.git
+cd opengtm
 ./scripts/install.sh
 ```
 
 Windows PowerShell with Docker Desktop:
 
 ```powershell
-git clone https://github.com/debpalash/OpenGTM.git
-Set-Location OpenGTM
+git clone https://github.com/hythevc/opengtm.git
+Set-Location opengtm
 .\scripts\install.ps1
 ```
 
@@ -190,14 +206,16 @@ service-token secrets, then starts the stack. It does not change an existing `.e
 
 #### On a server
 
-This example pins [OpenGTM 4.1.0](CHANGELOG.md#410---2026-12-12). Record the
-resolved commit. Point a domain at the host and provide a TLS reverse proxy such as Caddy.
+This repository has no release tags of its own yet. Its `v4.1.0` tag is the
+unmodified upstream OpenGTM release, so this example installs the default branch
+and records the resolved commit; check out that commit to reinstall the same
+version. Point a domain at the host and provide a TLS reverse proxy such as Caddy.
 On Linux with Git and Docker Compose:
 
 ```bash
-OPENGTM_REF=v4.1.0               # a release tag; see https://github.com/debpalash/OpenGTM/releases
-git clone https://github.com/debpalash/OpenGTM.git
-cd OpenGTM
+OPENGTM_REF=main                 # the default branch, or a commit you have tested
+git clone https://github.com/hythevc/opengtm.git
+cd opengtm
 git checkout "$OPENGTM_REF"
 git rev-parse HEAD               # record this revision for rollback
 ./scripts/install.sh --no-start
@@ -227,7 +245,7 @@ or the internal Compose network. Set up backups and review the
 [production checklist](apps/docs/src/content/docs/self-hosting/production.md)
 before inviting a team. Never expose port 3000 directly over the internet.
 
-For a new release, fetch its tag, check it out and run `docker compose up -d --build`
+To upgrade, fetch, check out the newer commit you have tested and run `docker compose up -d --build`
 (the `migrate` service applies schema changes before the API starts). Keep the existing
 `.env` and Docker volumes when upgrading. The [Docker guide](apps/docs/src/content/docs/self-hosting/docker.md)
 explains the services and scaling.
